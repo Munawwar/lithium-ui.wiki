@@ -8,7 +8,6 @@ Long Answer:
 At work I've been using ExtJS 3 for a long time. I liked their component architecture which is great for creating UI on-the-fly. However Ext3 is old and not using modern HTML5 features.
 
 I looked into completely different technologies to see how they build UIs, example GTK+, .Net WPF and [Kivy](http://kivy.org/). Of which I liked GTK+ layout system, WPFs XAML and it's expressive UI building syntax and Kivy with their KV language for similar purpose. These speed up development a lot and that's when I realized that the JS and HTML world is lacking stuff like these.
-Parallelly I developed [Htmlizer](https://github.com/Munawwar/Htmlizer/) that uses KnockoutJS-ish template syntax.
 
 This UI library is a combination of ideas that I picked from the above mentioned libraries with a JS,HTML twist.
 
