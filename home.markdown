@@ -70,6 +70,7 @@ $(document).ready(function () {
 Tada!
 
 Realize that the initialization is a 3 step process
+
 1. Make component configuration object from the static HTML markup.
 2. Use the config to create instances of the components.
 3. Render to document.
