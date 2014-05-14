@@ -9,7 +9,7 @@ At work I've been using ExtJS 3 for a long time. I liked their component archite
 
 I looked into completely different technologies to see how they build UIs, example GTK+, .Net WPF and [Kivy](http://kivy.org/). Of which I liked GTK+ layout system, WPFs XAML and it's expressive UI building syntax and Kivy with their KV language for similar purpose. These speed up development a lot and that's when I realized that the JS and HTML world is lacking stuff like these.
 
-This UI library is a combination of ideas that I picked from the above mentioned libraries with a JS,HTML twist.
+This UI library is a combination of ideas that I picked from the above mentioned libraries and a few more with a JS,HTML twist.
 
 Design motivation
 --------
