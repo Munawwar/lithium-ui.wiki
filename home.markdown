@@ -69,7 +69,7 @@ $(document).ready(function () {
 
 Tada!
 
-Realize that the initialization is a 3 step process
+Realize that the initialization is a 3 step process:
 
 1. Make component configuration object from the static HTML markup.
 2. Use the config to create instances of the components.
@@ -93,8 +93,9 @@ var component = new web.AppView({
 });
 ```
 But that doesn't look nice in this case for number of reasons:
+
 1. Don't like entire views written in JS
-2. The HTML view alternative looks nicer
-3. We aren't doing anything "dynamic", so this isn't a good use case for doing it all in JS.
+2. The view written in HTML looks nicer
+3. We aren't doing anything "dynamic", so this isn't a good use case for doing all of it in JS.
 
 Hope that gives the feel of the power of LUI. More coming soon.
