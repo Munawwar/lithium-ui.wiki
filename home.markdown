@@ -43,7 +43,7 @@ Include the following to the head tag of index.html:
 <link rel="stylesheet" href="bootstrap.css">
 
 <!-- First load Lithium UI templates synchronously. -->
-<!-- Alternatively copy-paste the templates (which are actually scrip tag) to head -->
+<!-- Alternatively copy-paste the templates (which are actually script tag) to head -->
 <script>
 (function () {
     //Load before other JS files can load.
