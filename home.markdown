@@ -30,7 +30,11 @@ But most of our rendered markup is static and needs to be rendered only once. So
 
 Lithium UI Example
 ------
-This example will be using [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and their home-grown INCLUDE syntax for dependency management.
+### Dependencies
+
+LUI depends on jQuery, [Lithium](https://github.com/Munawwar/Lithium) and [Htmlizer](https://github.com/Munawwar/htmlizer/).
+
+LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and their home-grown INCLUDE syntax for dependency management.
 
 Create a index.html.template file. Create a boot.js file and add it to head tag:
 ```
