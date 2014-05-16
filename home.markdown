@@ -70,8 +70,9 @@ boot-template.js:
 }());
 ```
 
-First create a component that extends Lui.Box to begin with your app's main view.
+Lets now create a component that extends Lui.Box to begin with your app's main view. So create AppView.js with the following contents and add it as an INCLUDE in boot.js:
 ```
+Li.namespace('web');
 Lui.extend('web.AppView', Lui.Box, {});
 ```
 
@@ -111,7 +112,7 @@ node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.templat
 
 Now view index.html on a browser. Tada!
 
-Note that the initialization is a 3 step process:
+Note that the initialization of the UI is a 3 step process:
 
 1. Make component configuration object from the static HTML markup.
 2. Use the config to create instances of the components.
@@ -136,7 +137,7 @@ var component = new web.AppView({
 ```
 But that doesn't look nice in this case for a number of reasons:
 
-1. We aren't doing anything "dynamic", so this isn't a good use case for doing all of it in JS.
+1. We aren't doing anything "dynamic". So this isn't a good use case for doing all of it in JS.
 2. Don't like entire views written in JS when the view written in HTML looks nicer.
 
-Hope that gives the feel of the power of LUI. More coming soon.
+Hope that gives you the feel of LUI. More coming soon.
