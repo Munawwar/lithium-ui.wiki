@@ -30,7 +30,7 @@ But most of our rendered markup is static and needs to be rendered only once. So
 
 Lithium UI Example
 ------
-This example will be using assetgraph-builder as the build tool and their home-grown INCLUDE syntax for dependency management.
+This example will be using [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and their home-grown INCLUDE syntax for dependency management.
 
 Create a index.html.template file. Create a boot.js file and add it to head tag:
 ```
@@ -70,12 +70,12 @@ boot-template.js:
 }());
 ```
 
-First create a component that extends Lui.Box to begin with your app's main viewport.
+First create a component that extends Lui.Box to begin with your app's main view.
 ```
 Lui.extend('web.AppView', Lui.Box, {});
 ```
 
-Then write the body of the index.html file.
+Then write the body of the index.html.template file.
 ```
 <body class="vflex">
   <x-web-appview class="flex hflex">
@@ -104,7 +104,12 @@ $(document).ready(function () {
 });
 ```
 
-Tada!
+Now run assetgraph-builder's buildDevelopment tool to generate the index.html file from the (index.html.template file):
+```
+node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
+```
+
+Now view index.html on a browser. Tada!
 
 Note that the initialization is a 3 step process:
 
@@ -129,10 +134,9 @@ var component = new web.AppView({
   ]
 });
 ```
-But that doesn't look nice in this case for number of reasons:
+But that doesn't look nice in this case for a number of reasons:
 
-1. Don't like entire views written in JS
-2. The view written in HTML looks nicer
-3. We aren't doing anything "dynamic", so this isn't a good use case for doing all of it in JS.
+1. We aren't doing anything "dynamic", so this isn't a good use case for doing all of it in JS.
+2. Don't like entire views written in JS when the view written in HTML looks nicer.
 
 Hope that gives the feel of the power of LUI. More coming soon.
