@@ -58,7 +58,7 @@ boot-template.js:
     //Load before other JS files can load.
 
     //Load templates
-    loadTemplate('lib/lui/ui/templates.html');
+    loadTemplate(GETSTATICURL('lib/lui/ui/templates.html'));
 
     //Synchronously load template files.
     function loadTemplate(path) {
@@ -89,7 +89,7 @@ Then write the body of the index.html file.
 </body>
 ```
 
-Finally boot your app:
+Finally add the following to boot.js:
 ```
 $(document).ready(function () {
   //Parse App UI to give plain JavaScript Object configs.
@@ -106,7 +106,7 @@ $(document).ready(function () {
 
 Tada!
 
-Realize that the initialization is a 3 step process:
+Note that the initialization is a 3 step process:
 
 1. Make component configuration object from the static HTML markup.
 2. Use the config to create instances of the components.
