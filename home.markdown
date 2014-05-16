@@ -30,15 +30,57 @@ But most of our rendered markup is static and needs to be rendered only once. So
 
 Lithium UI Example
 ------
-Include jQuery. Optionally add Bootstrap's CSS. Then include all the files in Lui/core, Lui/lib and Lui/ui/Button.js.
+Include the following to the head tag of index.html:
+```
+<!-- Dependencies -->
+<script src="jquery.js"></script>
+<script src="lui/lib/lithium/src/lithium.js"></script>
+<script src="lui/lib/lithium/src/lithium.observable.js"></script>
+<script src="lib/lui/lib/Htmlizer/src/js-object-literal-parse.js"></script>
+<script src="lib/lui/lib/Htmlizer/src/htmlizer.js"></script>
+
+<!-- Optionally add Bootstrap CSS -->
+<link rel="stylesheet" href="bootstrap.css">
+
+<!-- First load Lithium UI templates synchronously. -->
+<!-- Alternatively copy-paste the templates (which are actually scrip tag) to head -->
+<script>
+(function () {
+    //Load before other JS files can load.
+
+    //Load templates
+    loadTemplate('lib/lui/ui/templates.html');
+
+    //Synchronously load template files.
+    function loadTemplate(path) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', path, false);
+        xhr.send();
+        document.querySelector('head').insertAdjacentHTML('beforeend', xhr.responseText);
+    }
+}());
+</script>
+
+<!-- Include Lithium UI core files -->
+<link rel="stylesheet" href="/lib/lui/core/layout/flex.css">
+<script src="lib/lui/core/lui.js"></script>
+<script src="lib/lui/util/util.js"></script>
+<script src="lib/lui/core/util/Template.js"></script>
+<script src="lib/lui/core/Component.js"></script>
+<script src="lib/lui/core/Box.js"></script>
+
+<!-- Lithium UI component (The example here will be using Lui.Button) -->
+<script src="lib/lui/ui/Button.js"></script>
+```
+Note: Using assetgraph-builder would make dependency management easier.
+
 First create a component that extends Lui.Box to begin with your app's main viewport.
 ```
 Lui.extend('web.AppView', Lui.Box, {});
 ```
 
-Then write the index.html file.
+Then write the body of the index.html file.
 ```
-<html>
 <body class="vflex">
   <x-web-appview class="flex hflex">
     <div class="sidebar">Sidebar</div>
@@ -49,7 +91,6 @@ Then write the index.html file.
     </div>
   </x-web-appview>
 </body>
-</html>
 ```
 
 Finally boot your app:
