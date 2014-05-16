@@ -30,21 +30,30 @@ But most of our rendered markup is static and needs to be rendered only once. So
 
 Lithium UI Example
 ------
-Include the following to the head tag of index.html:
+This example will be using assetgraph-builder as the build tool and their home-grown INCLUDE syntax for dependency management.
+
+Create a index.html.template file. Create a boot.js file and add it to head tag:
 ```
-<!-- Dependencies -->
-<script src="jquery.js"></script>
-<script src="lui/lib/lithium/src/lithium.js"></script>
-<script src="lui/lib/lithium/src/lithium.observable.js"></script>
-<script src="lib/lui/lib/Htmlizer/src/js-object-literal-parse.js"></script>
-<script src="lib/lui/lib/Htmlizer/src/htmlizer.js"></script>
+INCLUDE('boot-templates.js');
 
-<!-- Optionally add Bootstrap CSS -->
-<link rel="stylesheet" href="bootstrap.css">
+//Core libraries
+INCLUDE('lib/jquery.js');
 
-<!-- First load Lithium UI templates synchronously. -->
-<!-- Alternatively copy-paste the templates (which are actually script tags) to head -->
-<script>
+//Bootstrap file
+INCLUDE('lib/bootstrap.css');
+
+//Core Lui files
+INCLUDE('lib/lui/core/layout/flex.css');
+INCLUDE('lib/lui/core/Box.js');
+
+//Lui files used by this example.
+INCLUDE('lib/lui/ui/Button.js');
+
+//Here will be the application boot logic.
+```
+
+boot-template.js:
+```
 (function () {
     //Load before other JS files can load.
 
@@ -59,20 +68,7 @@ Include the following to the head tag of index.html:
         document.querySelector('head').insertAdjacentHTML('beforeend', xhr.responseText);
     }
 }());
-</script>
-
-<!-- Include Lithium UI core files -->
-<link rel="stylesheet" href="/lib/lui/core/layout/flex.css">
-<script src="lib/lui/core/lui.js"></script>
-<script src="lib/lui/util/util.js"></script>
-<script src="lib/lui/core/util/Template.js"></script>
-<script src="lib/lui/core/Component.js"></script>
-<script src="lib/lui/core/Box.js"></script>
-
-<!-- Lithium UI component (The example here will be using Lui.Button) -->
-<script src="lib/lui/ui/Button.js"></script>
 ```
-Note: Using assetgraph-builder would make dependency management easier.
 
 First create a component that extends Lui.Box to begin with your app's main viewport.
 ```
