@@ -32,6 +32,7 @@ Lithium UI Example
 ------
 
 1.  This is how easy it would be to create UI:
+
 ```html
 <body class="vflex">
   <x-app-view class="flex hflex">
