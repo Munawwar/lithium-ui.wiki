@@ -58,7 +58,7 @@ require([
     //Here will be the application boot logic.
 });
 ```
-Let's now create a basic 'app' object: 
+Let's now create a basic 'app' object:
 ```js
 //app.js
 define(function () {
@@ -128,7 +128,7 @@ node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.templat
 
 Tada!
 
-![preview](tutorial-1-preview.jpg)
+![preview](images/tutorial-1-preview.jpg)
 
 Note that the initialization of the UI is a 3 step process:
 
