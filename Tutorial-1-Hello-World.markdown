@@ -46,10 +46,10 @@ require([
     'css!lib/bootstrap.css',
 
     //Core Lui files
-    'css!lib/lui/core/layout/flex.css',
     'lib/lui/core/Box',
 
     //Lui files used by this example.
+    'css!lib/lui/core/layout/flex.css', //CSS3 Flexbox helper. Useful for layout
     'lib/lui/ui/Button'
 
     //Your app files
@@ -120,7 +120,7 @@ require([
 });
 ```
 
-Now, it's time to build the index.html file file and to view it on a browser:
+Now, it's time to build the index.html file and to view it on a browser:
 ```
 node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
 ```
@@ -157,3 +157,5 @@ But that doesn't look nice in this case for a number of reasons:
 
 1. We aren't doing anything "dynamic". So this isn't a good use case for doing all of it in JS.
 2. Don't like entire views written in JS when the view written in HTML looks nicer.
+
+That's all for this tutorial. You've learned to use Lithium UI for a building the home screen of your app. Nex tutorial is about event handling.
