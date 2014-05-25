@@ -39,7 +39,6 @@ LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/)
 Create a index.html file. Create a boot.js file and add it as data-main attribute of require.js script tag:
 ```js
 requirejs.config({
-    //By default load any module IDs from js/lib
     baseUrl: '',
     paths: {
         jquery: 'lib/jquery'
