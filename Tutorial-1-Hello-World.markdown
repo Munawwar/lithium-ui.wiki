@@ -128,7 +128,7 @@ node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.templat
 
 Tada!
 
-![preview](images/tutorial-1-preview.jpg)
+![preview](images/tutorial-1-preview.png)
 
 Note that the initialization of the UI is a 3 step process:
 
