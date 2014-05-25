@@ -6,6 +6,8 @@ LUI depends on jQuery, [Lithium](https://github.com/Munawwar/Lithium) and [Htmli
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [require-less](https://github.com/guybedford/require-less) for dependency management.
 
+### Let's begin!
+
 Create a index.html.template file. Create a boot.js file and add it as data-main attribute of require.js script tag:
 ```js
 //boot.js
