@@ -1,5 +1,4 @@
-Tutorial 1: Hello World
---------
+Here you will learn how to begin writing an App with Lithium UI. It will also cover the tools that are used with a typical Lithium UI App.
 
 ### Dependencies
 
@@ -37,7 +36,7 @@ requirejs.config({
     }
 }());
 
-define([
+require([
     //Core libraries
     'jquery',
 
@@ -56,16 +55,7 @@ define([
     //Here will be the application boot logic.
 });
 ```
-
-Lets now create a component that extends Lui.Box to begin with your app's main view. So create View.js with the following contents and add it to boot.js:
-```js
-define(['lib/lui/core/Box', 'app'], function (Lui) {
-    app.View = Lui.extend('app.View', Lui.Box, {});
-    return app;
-});
-```
-
-app.js: 
+Let's now create a basic 'app' object (app.js): 
 ```js
 define(function () {
     var app = {}; //a real app would have much more here..but this is just an example.
@@ -73,10 +63,18 @@ define(function () {
 });
 ```
 
-Modify boot.js:
+Next create a component that extends Lui.Box to begin with your app's main view. So create app/View.js with the following contents:
+```js
+define(['lib/lui/core/Box', '../app'], function (Lui) {
+    app.View = Lui.extend('app.View', Lui.Box, {});
+    return app;
+});
+```
+
+Next, modify boot.js to load View.js:
 ```js
 ...
-define([
+require([
     ...
     //Your app files
     'View'
@@ -99,18 +97,22 @@ Then write the body of the index.html file.
 </body>
 ```
 
-Finally add the following to boot.js:
+Finally add the following to the module function in boot.js:
 ```js
-$(document).ready(function () {
-  //Parse App UI to give plain JavaScript Object configs.
-  var componentConfigs = Lui.makeConfigFromView(document.body);
+require([
+...
+], function($, Lui, app) {
+    $(document).ready(function () {
+        //Parse App UI to give plain JavaScript Object configs.
+        var componentConfigs = Lui.makeConfigFromView(document.body);
 
-  //Create component instances
-  var componentInstances = Lui.create(componentConfigs);
+        //Create component instances
+        var componentInstances = Lui.create(componentConfigs);
 
-  //Render the UI
-  document.body.removeChild(document.body.firstElementChild);
-  Lui.render(document.body, componentInstances);
+        //Render the UI
+        document.body.removeChild(document.body.firstElementChild);
+        Lui.render(document.body, componentInstances);
+    });
 });
 ```
 
@@ -123,7 +125,7 @@ Note that the initialization of the UI is a 3 step process:
 3. Render to document.
 
 We could have avoided step 1 if we did everything in JS:
-```
+```js
 ...
 var component = new app.View({
   cls: 'flex hflex'
