@@ -86,7 +86,7 @@ define([
 });
 ```
 
-Lets now create a component that extends Lui.Box to begin with your app's main view. So create AppView.js with the following contents and add it to boot.js:
+Lets now create a component that extends Lui.Box to begin with your app's main view. So create View.js with the following contents and add it to boot.js:
 ```js
 define(['lib/lui/core/Box', 'app'], function (Lui) {
     app.View = Lui.extend('app.View', Lui.Box, {});
@@ -108,7 +108,7 @@ Modify boot.js:
 define([
     ...
     //Your app files
-    'app/View'
+    'View'
 ], function ($, Lui, app) {
     //Here will be the application boot logic.
 });
