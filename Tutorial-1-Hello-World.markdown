@@ -8,6 +8,7 @@ LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/)
 
 Create a index.html file. Create a boot.js file and add it as data-main attribute of require.js script tag:
 ```js
+//boot.js
 requirejs.config({
     baseUrl: '',
     paths: {
@@ -56,8 +57,9 @@ require([
     //Here will be the application boot logic.
 });
 ```
-Let's now create a basic 'app' object (app.js): 
+Let's now create a basic 'app' object: 
 ```js
+//app.js
 define(function () {
     var app = {}; //a real app would have much more here..but this is just an example.
     return app;
@@ -66,6 +68,7 @@ define(function () {
 
 Next create a component that extends Lui.Box to begin with your app's main view. So create app/View.js with the following contents:
 ```js
+//app/View.js
 define(['lib/lui/core/Box', '../app'], function (Lui, app) {
     app.View = Lui.extend('app.View', Lui.Box, {});
     return app;
