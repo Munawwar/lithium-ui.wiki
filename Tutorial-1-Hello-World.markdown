@@ -6,7 +6,7 @@ LUI depends on jQuery, [Lithium](https://github.com/Munawwar/Lithium) and [Htmli
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [require-less](https://github.com/guybedford/require-less) for dependency management.
 
-Create a index.html file. Create a boot.js file and add it as data-main attribute of require.js script tag:
+Create a index.html.template file. Create a boot.js file and add it as data-main attribute of require.js script tag:
 ```js
 //boot.js
 requirejs.config({
@@ -87,7 +87,7 @@ require([
 });
 ```
 
-Then write the body of the index.html file.
+Then write the body of the index.html.template file.
 ```html
 <body class="vflex">
   <x-app-view class="flex hflex">
@@ -120,7 +120,12 @@ require([
 });
 ```
 
-We are done. Go ahead and view index.html on a browser. Tada!
+Now, it's time to build the index.html file file and to view it on a browser:
+```
+node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
+```
+
+Tada!
 
 Note that the initialization of the UI is a 3 step process:
 
