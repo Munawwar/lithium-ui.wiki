@@ -108,7 +108,7 @@ Finally add the following to the callback function of require() in boot.js:
 ```js
 require([
 ...
-], function($, Lui, app) {
+], function($, _2, _3, Lui, _5, _6, app) {
     $(document).ready(function () {
         //Parse App UI to give plain JavaScript Object configs.
         var componentConfigs = Lui.makeConfigFromView(document.body);
