@@ -78,7 +78,7 @@ Next, modify boot.js to load View.js:
 require([
     ...
     //Your app files
-    'View'
+    'app/View'
 ], function ($, Lui, app) {
     //Here will be the application boot logic.
 });
