@@ -44,6 +44,7 @@ require([
 
     //Bootstrap file - optional
     'css!lib/bootstrap.css',
+    'css!lib/bootstrap-theme.css',
 
     //Core Lui files
     'lib/lui/core/Box',
@@ -53,7 +54,7 @@ require([
     'lib/lui/ui/Button'
 
     //Your app files
-], function($, Lui){
+], function($, _2, _3, Lui, _5, _6){
     //Here will be the application boot logic.
 });
 ```
@@ -82,7 +83,7 @@ require([
     ...
     //Your app files
     'app/View'
-], function ($, Lui, app) {
+], function ($, _2, _3, Lui, _5, _6, app) {
     //Here will be the application boot logic.
 });
 ```
@@ -91,8 +92,8 @@ Then write the body of the index.html.template file.
 ```html
 <body class="vflex">
   <x-app-view class="flex hflex">
-    <div class="sidebar">Sidebar</div>
-    <div class="flex">
+    <div class="sidebar" style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
+    <div class="flex" style="margin-left: 20px;">
        Main content
        <br/>
        <x-lui-button>Click me</x-lui-button>
@@ -126,6 +127,8 @@ node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.templat
 ```
 
 Tada!
+
+![preview][tutorial-1-preview.jpg]
 
 Note that the initialization of the UI is a 3 step process:
 
