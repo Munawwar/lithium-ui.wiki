@@ -108,7 +108,7 @@ Modify boot.js:
 define([
     ...
     //Your app files
-    'app/View.js'
+    'app/View'
 ], function ($, Lui, app) {
     //Here will be the application boot logic.
 });
