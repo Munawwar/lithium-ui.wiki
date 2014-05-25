@@ -66,7 +66,7 @@ define(function () {
 
 Next create a component that extends Lui.Box to begin with your app's main view. So create app/View.js with the following contents:
 ```js
-define(['lib/lui/core/Box', '../app'], function (Lui) {
+define(['lib/lui/core/Box', '../app'], function (Lui, app) {
     app.View = Lui.extend('app.View', Lui.Box, {});
     return app;
 });
@@ -98,7 +98,7 @@ Then write the body of the index.html file.
 </body>
 ```
 
-Finally add the following to the module function in boot.js:
+Finally add the following to the callback function of require() in boot.js:
 ```js
 require([
 ...
@@ -117,7 +117,7 @@ require([
 });
 ```
 
-Now view index.html on a browser. Tada!
+We are done. Go ahead and view index.html on a browser. Tada!
 
 Note that the initialization of the UI is a 3 step process:
 
