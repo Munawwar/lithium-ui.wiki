@@ -25,6 +25,7 @@ requirejs.config({
     //Load before any JS file can load.
 
     //Load templates
+    //GETSTATICURL() is an API provided by assetgraph-builder, to recognize references to external files.
     loadTemplate(GETSTATICURL('lib/lui/ui/templates.html'));
 
     //Synchronously load template files.
