@@ -153,6 +153,7 @@ Note that the initialization of the UI is a 3 step process:
 
 We could have avoided step 1 if we did everything in JS:
 ```
+...
 var component = new app.View({
   cls: 'flex hflex'
   items: [
@@ -167,6 +168,8 @@ var component = new app.View({
     '</div>'
   ]
 });
+var componentInstances = [component];
+...
 ```
 But that doesn't look nice in this case for a number of reasons:
 
