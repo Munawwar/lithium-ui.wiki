@@ -8,7 +8,7 @@ LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/)
 
 ### Let's begin!
 
-Create a index.html.template file. Create a boot.js file and add it as data-main attribute of require.js script tag:
+Create an index.html.template file. Create a boot.js file and add it as data-main attribute of require.js script tag:
 ```js
 //boot.js
 requirejs.config({
