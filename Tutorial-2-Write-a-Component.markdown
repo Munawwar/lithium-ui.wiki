@@ -59,8 +59,10 @@ Let's add a event handler to that button, by modifying app/View.js and it's temp
 <script type="text/html" data-inner="app.View">
 ...
       <x-lui-button ref="myBtn">Click me</x-lui-button>
+...
+</script>
 ```
-What we did here is that we added a "ref" attribute to the button, so that we can register an event handler to it, even before it is actually rendered to the document.
+We added a "ref" attribute to the button, so that we can register for an event, even before the component is actually rendered to the document.
 ```js
 //app.View.js
 ...
@@ -79,9 +81,9 @@ What we did here is that we added a "ref" attribute to the button, so that we ca
     });
 ...
 ```
-If you've seen ExtJS 3 in the past you'd see some similarity in the API. The event registeration with Lithium UI is a superset of Ext's API.
-There are 2 types of event registering:
-1. You can listen to non-DOM events (aka Component events). Eg:
+If you've seen ExtJS 3 in the past you'd see some similarity in the API. The event registration with Lithium UI is a superset of Ext's API.
+There are 2 types of event registration:
+1. You can listen to non-DOM events (also known as "Component events"), just with `eventname: <function>` pairs. Eg:
 ```js
 this.addListeners({
     "afterrender": function () {
@@ -91,7 +93,7 @@ this.addListeners({
 });
 2. DOM events. this can be done in two ways:
    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.rootEl".
-      Combining the previous to examples, we'd get the following:
+      Combining the previous two examples, we'd get the following:
 ```js
 this.addListeners({
     "afterrender": function () {
@@ -104,7 +106,8 @@ this.addListeners({
     },
     scope: this
 });
-Note how "Component event" is just a `eventname:<function>` pair whereas when using reference it has to be in format `reference: {eventname:<function>, eventname2: <function>}`.
+Note how "Component event" is just a `eventname:<function>` pair whereas when using reference it has to be in the format `reference: {eventname:<function>, eventname2: <function>}`.
+    
     ii. CSS selector. Eg:
 ```js
 this.addListeners({
