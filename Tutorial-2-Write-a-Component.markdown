@@ -89,7 +89,7 @@ There are 2 types of events one can listen to:
 ```js
 this.addListeners({
     "afterrender": function () {
-        console.log('Hey! Stop clicking me');
+        console.log('afterrender event fired');
     },
     scope: this
 });
@@ -102,7 +102,7 @@ this.addListeners({
 ```js
 this.addListeners({
     "afterrender": function () {
-        console.log('Hey! Stop clicking me');
+        console.log('afterrender event fired');
     },
     myBtn.rootEl: {
         click: function () {
