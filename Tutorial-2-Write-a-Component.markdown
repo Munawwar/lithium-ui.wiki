@@ -52,6 +52,8 @@ require([
 
 Now you application look exactly like how it was in Tutorial 1, except now with cleaner code :)
 
+### Event Handling
+
 Let's add a event handler to that button, by modifying app/View.js and it's template. First modify template:
 ```html
 <script type="text/html" data-inner="app.View">
