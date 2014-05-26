@@ -1,5 +1,8 @@
 In the previous tutorial, you wrote your application view in the index.html.template file.
-However you will quickly realize that your index.html.template file will get unmanageable as you add in more and more HTML. Also I didn't show you how to nicely add an event handler to that button. These are the stuffs that will be covered in this tutorial
+
+However you will quickly realize that your index.html.template file will get unmanageable as you add in more and more HTML.
+
+Also I didn't show you how to nicely add an event handler to that button. So these are the stuffs that I'll cover in this tutorial
 
 ### Let's begin
 
