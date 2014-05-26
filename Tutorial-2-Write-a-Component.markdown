@@ -90,7 +90,7 @@ There are 2 types of events one can listen to:
 this.addListeners({
     "afterrender": function () {
         console.log('Hey! Stop clicking me');
-    }
+    },
     scope: this
 });
 ```
@@ -121,7 +121,7 @@ this.addListeners({
         click: function () {
             console.log('Hey! Stop clicking me');
         }
-    }
+    },
     scope: this
 });
 ```
