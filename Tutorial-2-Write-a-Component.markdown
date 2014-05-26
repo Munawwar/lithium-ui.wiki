@@ -30,6 +30,7 @@ Create template.html file in root directory and write the view for app/View.js:
    </div>
 </script>
 ```
+data-inner="app.View" indicates that this is the inner HTML of an app.View component. The outer HTML is inherited from Lui.Box (which is just a div with a few attributes).
 
 Modify the &lt;body&gt; of index.html.template file:
 ```html
