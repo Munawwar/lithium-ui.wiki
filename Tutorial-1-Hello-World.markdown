@@ -163,4 +163,4 @@ But that doesn't look nice in this case for a number of reasons:
 1. We aren't doing anything "dynamic". So this isn't a good use case for doing all of it in JS.
 2. Don't like entire views written in JS when the view written in HTML looks nicer.
 
-That's all for this tutorial. You've learned to use Lithium UI for building the home screen of your app. Next tutorial is about event handling.
+That's all for this tutorial. You've now learned to use Lithium UI and existing OS tools for creating the skeletal structure of your app. [Next tutorial](Tutorial-2-Event-Handling) is about event handling.
