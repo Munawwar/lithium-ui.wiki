@@ -8,7 +8,7 @@ Also I didn't show you how to nicely add an event handler to that button. So the
 
 We'll be creating a component that extends Lui.Box and then move the HTML view from index.html.template to make it part of the view of that component. Consequently the component becomes independent and reusable.
 
-So create app/View.js with the following contents:
+So create app/View.js with the following code:
 ```js
 //app/View.js
 define(['lib/lui/core/Box', '../app'], function (Lui, app) {
