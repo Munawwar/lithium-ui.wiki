@@ -28,14 +28,14 @@ Create template.html file in root directory and write the view for app/View.js:
 </script>
 ```
 
-Modify the <body> of index.html.template file:
+Modify the &lt;body&gt; of index.html.template file:
 ```html
 <body class="vflex">
   <x-app-view class="flex hflex"></x-app-view>
 </body>
 ```
 
-Finally we need to add app/View.js and template.js to the boot script
+Finally we need to add app/View.js and template.js to the boot script:
 ```js
 ...
     loadTemplate(GETSTATICURL('lib/lui/ui/templates.html')); //Lithium UI templates
