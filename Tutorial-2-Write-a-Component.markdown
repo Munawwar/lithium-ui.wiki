@@ -104,7 +104,7 @@ this.addListeners({
     "afterrender": function () {
         console.log('Hey! Stop clicking me');
     },
-    myBtn.rootEl": {
+    myBtn.rootEl: {
         click: function () {
             console.log('Hey! Stop clicking me');
         }
@@ -117,7 +117,7 @@ this.addListeners({
     ii. CSS selector. Eg:
 ```js
 this.addListeners({
-    "(button[ref="myBtn"])": {
+    '(button[ref="myBtn"])': {
         click: function () {
             console.log('Hey! Stop clicking me');
         }
