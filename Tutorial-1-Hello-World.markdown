@@ -30,7 +30,6 @@ requirejs.config({
     //Load templates
     //GETSTATICURL() is an API provided by assetgraph-builder, to recognize references to external files.
     loadTemplate(GETSTATICURL('lib/lui/ui/templates.html')); //Lithium UI templates
-    loadTemplate(GETSTATICURL('templates.html')); //Your app's templates
 
     //Synchronously load template files.
     function loadTemplate(path) {
