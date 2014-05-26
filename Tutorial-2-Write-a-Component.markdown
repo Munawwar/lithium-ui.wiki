@@ -91,6 +91,7 @@ this.addListeners({
     }
     scope: this
 });
+```
 2. DOM events. this can be done in two ways:
    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.rootEl".
       Combining the previous two examples, we'd get the following:
