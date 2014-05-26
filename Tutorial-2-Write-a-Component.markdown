@@ -81,7 +81,7 @@ We added a "ref" attribute to the button, so that we can register for an event, 
     });
 ...
 ```
-If you've seen ExtJS 3 in the past you'd see some similarity in the API. The event registration with Lithium UI is a superset of Ext's API.
+If you've seen ExtJS 3 in the past you'd see some similarities with the API. The event registration with Lithium UI is a superset of Ext-like API.
 
 There are 2 types of events one can listen to:
 
