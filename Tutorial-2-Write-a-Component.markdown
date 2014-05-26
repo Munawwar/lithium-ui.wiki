@@ -49,3 +49,71 @@ require([
     //Here will be the application boot logic.
 });
 ```
+
+Now you application look exactly like how it was in Tutorial 1, except now with cleaner code :)
+
+Let's add a event handler to that button, by modifying app/View.js and it's template. First modify template:
+```html
+<script type="text/html" data-inner="app.View">
+...
+      <x-lui-button ref="myBtn">Click me</x-lui-button>
+```
+What we did here is that we added a "ref" attribute to the button, so that we can register an event handler to it, even before it is actually rendered to the document.
+```js
+//app.View.js
+...
+    app.View = Lui.extend('app.View', Lui.Box, {
+        constructor: function (cfg) {
+            this.super(arguments);
+            this.addListeners({
+                "myBtn.rootEl": {
+                    click: function () {
+                        console.log('Hey! Stop clicking me');
+                    }
+                },
+                scope: this
+            });
+        }
+    });
+...
+```
+If you've seen ExtJS 3 in the past you'd see some similarity in the API. The event registeration with Lithium UI is a superset of Ext's API.
+There are 2 types of event registering:
+1. You can listen to non-DOM events (aka Component events). Eg:
+```js
+this.addListeners({
+    "afterrender": function () {
+        console.log('Hey! Stop clicking me');
+    }
+    scope: this
+});
+2. DOM events. this can be done in two ways:
+   i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.rootEl".
+      Combining the previous to examples, we'd get the following:
+```js
+this.addListeners({
+    "afterrender": function () {
+        console.log('Hey! Stop clicking me');
+    },
+    myBtn.rootEl": {
+        click: function () {
+            console.log('Hey! Stop clicking me');
+        }
+    },
+    scope: this
+});
+Note how "Component event" is just a `eventname:<function>` pair whereas when using reference it has to be in format `reference: {eventname:<function>, eventname2: <function>}`.
+    ii. CSS selector. Eg:
+```js
+this.addListeners({
+    "(button[ref="myBtn"])": {
+        click: function () {
+            console.log('Hey! Stop clicking me');
+        }
+    }
+    scope: this
+});
+```
+Note that the CSS selector is in parentheses (this is to differentiate between a reference and a CSS selector).
+
+That's all for this tutorial.
