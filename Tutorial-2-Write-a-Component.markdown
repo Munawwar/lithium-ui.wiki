@@ -107,6 +107,7 @@ this.addListeners({
     },
     scope: this
 });
+```
 Note how "Component event" is just a `eventname:<function>` pair whereas when using reference it has to be in the format `reference: {eventname:<function>, eventname2: <function>}`.
     
     ii. CSS selector. Eg:
