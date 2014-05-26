@@ -54,9 +54,10 @@ require([
 
     //Lui files used by this example.
     'css!lib/lui/core/layout/flex.css', //CSS3 Flexbox helper. Useful for layout
-    'lib/lui/ui/Button'
+    'lib/lui/ui/Button',
 
     //Your app files
+    'app'
 ], function($, _2, _3, Lui, _5, _6){
     //Here will be the application boot logic.
 });
@@ -70,44 +71,18 @@ define(function () {
 });
 ```
 
-Next create a component that extends Lui.Box to begin with your app's main view. So create app/View.js with the following contents:
-```js
-//app/View.js
-define(['lib/lui/core/Box', '../app'], function (Lui, app) {
-    app.View = Lui.extend('app.View', Lui.Box, {});
-    return app;
-});
-```
-
-Next, modify boot.js to load View.js:
-```js
-...
-require([
-    ...
-    //Your app files
-    'app/View'
-], function ($, _2, _3, Lui, _5, _6, app) {
-    //Here will be the application boot logic.
-});
-```
-
 Then write the body of the index.html.template file.
 ```html
 <body class="vflex">
-  <x-app-view class="flex hflex"></x-app-view>
+    <x-lui-box class="flex hflex">
+        <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
+        <div class="flex" style="margin-left: 20px;">
+            Main content
+            <br/>
+            <x-lui-button>Click me</x-lui-button>
+        </div>
+    </x-lui-box>
 </body>
-```
-
-And create template.html and write the view for app/View.js:
-```html
-<script type="text/html" data-inner="app.View">
-   <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
-   <div class="flex" style="margin-left: 20px;">
-      Main content
-      <br/>
-      <x-lui-button>Click me</x-lui-button>
-   </div>
-</script>
 ```
 
 Finally add the following to the callback function of require() in boot.js:
@@ -147,7 +122,7 @@ Note that the initialization of the UI is a 3 step process:
 We could have avoided step 1 if we did everything in JS:
 ```js
 ...
-var component = new app.View({
+var component = new Lui.Box({
   cls: 'flex hflex'
   items: [
     '<div class="sidebar">Sidebar</div>',
@@ -174,4 +149,4 @@ Finally you can make the production build with:
 node_modules/assetgraph-builder/bin/buildProduction --root . --outroot production-build/ index.html.template
 ```
 
-That's all for this tutorial. You've now learned to use Lithium UI and existing OS tools for creating a basic app. [Next tutorial](Tutorial-2-Event-Handling) is about event handling.
+That's all for this tutorial. You've now learned to use Lithium UI and existing OS tools for creating a basic app. [Next tutorial](Tutorial-2-Write-a-Component) is about writing components to move view and logic to manageable modules.
