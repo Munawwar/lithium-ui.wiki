@@ -49,5 +49,4 @@ Lithium UI Example
 Tutorial
 ------
 1. [Hello world](Tutorial-1-Hello-World)
-
-Hope that gives you the feel of LUI. More coming soon.
+2. [Hello world](Tutorial-2-Write-a-Component)
