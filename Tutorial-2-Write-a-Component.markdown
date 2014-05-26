@@ -83,6 +83,7 @@ We added a "ref" attribute to the button, so that we can register for an event, 
 ```
 If you've seen ExtJS 3 in the past you'd see some similarity in the API. The event registration with Lithium UI is a superset of Ext's API.
 There are 2 types of event registration:
+
 1. You can listen to non-DOM events (also known as "Component events"), just with `eventname: <function>` pairs. Eg:
 ```js
 this.addListeners({
@@ -92,6 +93,7 @@ this.addListeners({
     scope: this
 });
 ```
+
 2. DOM events. this can be done in two ways:
    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.rootEl".
       Combining the previous two examples, we'd get the following:
