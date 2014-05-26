@@ -29,7 +29,8 @@ requirejs.config({
 
     //Load templates
     //GETSTATICURL() is an API provided by assetgraph-builder, to recognize references to external files.
-    loadTemplate(GETSTATICURL('lib/lui/ui/templates.html'));
+    loadTemplate(GETSTATICURL('lib/lui/ui/templates.html')); //Lithium UI templates
+    loadTemplate(GETSTATICURL('templates.html')); //Your app's templates
 
     //Synchronously load template files.
     function loadTemplate(path) {
@@ -93,15 +94,20 @@ require([
 Then write the body of the index.html.template file.
 ```html
 <body class="vflex">
-  <x-app-view class="flex hflex">
-    <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
-    <div class="flex" style="margin-left: 20px;">
-       Main content
-       <br/>
-       <x-lui-button>Click me</x-lui-button>
-    </div>
-  </x-app-view>
+  <x-app-view class="flex hflex"></x-app-view>
 </body>
+```
+
+And create template.html and write the view for app/View.js:
+```html
+<script type="text/html" data-inner="app.View">
+   <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
+   <div class="flex" style="margin-left: 20px;">
+      Main content
+      <br/>
+      <x-lui-button>Click me</x-lui-button>
+   </div>
+</script>
 ```
 
 Finally add the following to the callback function of require() in boot.js:
@@ -163,4 +169,9 @@ But that doesn't look nice in this case for a number of reasons:
 1. We aren't doing anything "dynamic". So this isn't a good use case for doing all of it in JS.
 2. Don't like entire views written in JS when the view written in HTML looks nicer.
 
-That's all for this tutorial. You've now learned to use Lithium UI and existing OS tools for creating the skeletal structure of your app. [Next tutorial](Tutorial-2-Event-Handling) is about event handling.
+Finally you can make the production build with:
+```
+node_modules/assetgraph-builder/bin/buildProduction --root . --outroot production-build/ index.html.template
+```
+
+That's all for this tutorial. You've now learned to use Lithium UI and existing OS tools for creating a basic app. [Next tutorial](Tutorial-2-Event-Handling) is about event handling.
