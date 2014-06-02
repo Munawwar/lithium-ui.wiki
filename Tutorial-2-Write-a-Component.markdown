@@ -47,7 +47,7 @@ require([
     //Your app files
     'app/View'
 ], function ($, _2, _3, Lui, _5, _6, app) {
-    //Here will be the application boot logic.
+    ...
 });
 ```
 
