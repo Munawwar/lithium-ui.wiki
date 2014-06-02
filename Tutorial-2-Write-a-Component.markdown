@@ -105,7 +105,7 @@ this.addListeners({
     "afterrender": function () {
         console.log('afterrender event fired');
     },
-    myBtn.rootEl: {
+    "myBtn.rootEl": {
         click: function () {
             console.log('Hey! Stop clicking me');
         }
