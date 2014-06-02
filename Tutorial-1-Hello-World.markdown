@@ -129,7 +129,8 @@ But that doesn't look nice in this case for a number of reasons:
 
 Finally you can make the production build with:
 ```
-node_modules/assetgraph-builder/bin/buildProduction --root . --outroot production-build/ index.html.template
+node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
+node_modules/assetgraph-builder/bin/buildProduction --root . --outroot production-build/ index.html
 ```
 
 That's all for this tutorial. You've now learned to use Lithium UI and existing OS tools for creating a basic app. [Next tutorial](Tutorial-2-Write-a-Component) is about writing components to move view and logic to manageable modules.
