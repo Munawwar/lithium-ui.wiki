@@ -11,7 +11,7 @@ We'll be creating a component that extends Lui.Box and then move the HTML view f
 So create app/View.js with the following code:
 ```js
 //app/View.js
-define(['lib/lui/core/Box', '../app'], function (Lui, app) {
+define(['lib/lui/core/Box', '../app', 'tpl!./View.html'], function (Lui, app) {
     app.View = Lui.extend('app.View', Lui.Box, {
         //Here we will later add event handlers
     });
@@ -19,7 +19,7 @@ define(['lib/lui/core/Box', '../app'], function (Lui, app) {
 });
 ```
 
-Create template.html file in root directory and write the view for app/View.js:
+Create app/View.html file and write the view template:
 ```html
 <script type="text/html" data-inner="app.View">
    <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
@@ -39,11 +39,8 @@ Modify the &lt;body&gt; of index.html.template file:
 </body>
 ```
 
-Finally we need to add app/View.js and template.js to the boot script:
+Finally we need to add app/View.js to the boot script:
 ```js
-...
-    loadTemplate(GETSTATICURL('lib/lui/ui/templates.html')); //Lithium UI templates
-    loadTemplate(GETSTATICURL('templates.html')); //Your app's templates
 ...
 require([
     ...
