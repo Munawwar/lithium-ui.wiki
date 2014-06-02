@@ -4,7 +4,7 @@ Here you will learn how to begin writing an App with Lithium UI. It will also co
 
 LUI depends on jQuery, [Lithium](https://github.com/Munawwar/Lithium) and [Htmlizer](https://github.com/Munawwar/htmlizer/).
 
-LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [require-less](https://github.com/guybedford/require-less) for dependency management.
+LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [requirejs-tpl](https://github.com/One-com/requirejs-tpl) for dependency management.
 
 ### Let's begin!
 
@@ -19,26 +19,10 @@ requirejs.config({
     map: {
         '*': {
             'css': 'lib/require-css/css',
-            'less': 'lib/require-less/less'
+            'tpl': 'lib/requirejs-tpl/lib/tpl'
         }
     }
 });
-
-(function () {
-    //Load before any JS file can load.
-
-    //Load templates
-    //GETSTATICURL() is an API provided by assetgraph-builder, to recognize references to external files.
-    loadTemplate(GETSTATICURL('lib/lui/ui/templates.html')); //Lithium UI templates
-
-    //Synchronously load template files.
-    function loadTemplate(path) {
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', path, false);
-        xhr.send();
-        document.querySelector('head').insertAdjacentHTML('beforeend', xhr.responseText);
-    }
-}());
 
 require([
     //Core libraries
