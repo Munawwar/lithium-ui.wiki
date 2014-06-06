@@ -28,20 +28,18 @@ require([
     //Core libraries
     'jquery',
 
-    //Bootstrap file - optional
+    //Bootstrap CSS - optional
     'css!lib/bootstrap.css',
     'css!lib/bootstrap-theme.css',
 
-    //Core Lui files
-    'lib/lui/core/Box',
-
     //Lui files used by this example.
     'css!lib/lui/core/layout/flex.css', //CSS3 Flexbox helper. Useful for layout
+    'lib/lui/core/Box',
     'lib/lui/ui/Button',
 
     //Your app files
     'app'
-], function($, _2, _3, Lui, _5, _6){
+], function($, _2, _3, _4, Lui, _6){
     //Here will be the application boot logic.
 });
 ```
