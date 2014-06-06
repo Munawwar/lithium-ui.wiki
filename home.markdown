@@ -35,14 +35,14 @@ Lithium UI Example
 
 ```html
 <body class="vflex">
-  <x-app-view class="flex hflex">
+  <x-lui-box class="app-view flex hflex">
     <div class="sidebar">Sidebar</div>
     <div class="flex">
        Main content
        <br/>
        <x-lui-button>Click me</x-lui-button>
     </div>
-  </x-app-view>
+  </x-lui-box>
 </body>
 ```
 
