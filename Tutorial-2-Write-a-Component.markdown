@@ -6,7 +6,7 @@ Also I didn't show you how to nicely add an event handler to that button. So the
 
 ### Let's begin
 
-We'll be creating a component that extends Lui.Box and then move the HTML view from index.html.template to make it part of the view of that component. Consequently the component becomes independent and reusable.
+We'll be creating a component that extends Lui.Box and then we'll move the relevant HTML from index.html.template to the view of that component. Consequently the component becomes independent and reusable.
 
 So create app/View.js with the following code:
 ```js
@@ -46,16 +46,16 @@ require([
     ...
     //Your app files
     'app/View'
-], function ($, _2, _3, Lui, _5, _6, app) {
+], function ($, _2, _3, _4, Lui, _6, app) {
     ...
 });
 ```
 
-Now you application look exactly like how it was in Tutorial 1, except now with cleaner code :)
+Now you application looks exactly like how it was in Tutorial 1, except with cleaner code :)
 
 ### Event Handling
 
-Let's add a event handler to that button, by modifying app/View.js and it's template. First modify template:
+Let's add an event handler to that button, by modifying app/View.js and it's template. First modify template:
 ```html
 <script type="text/html" data-inner="app.View">
 ...
@@ -63,7 +63,7 @@ Let's add a event handler to that button, by modifying app/View.js and it's temp
 ...
 </script>
 ```
-We added a "ref" attribute to the button, so that we can register for an event, even before the component is actually rendered to the document.
+We added a "ref" attribute to the button, so that we can use the reference to register for an event.
 ```js
 //app.View.js
 ...
@@ -82,7 +82,7 @@ We added a "ref" attribute to the button, so that we can register for an event, 
     });
 ...
 ```
-If you've seen ExtJS 3 in the past you'd see some similarities with the API. The event registration with Lithium UI is like a superset of Ext's API.
+If you've seen ExtJS 3 in the past then you'd see some similarities between the API. The event registration with Lithium UI is like a superset of Ext's API.
 
 There are 2 types of events one can listen to:
 
@@ -113,7 +113,7 @@ this.addListeners({
     scope: this
 });
 ```
-      Note how "Component event" is just a `eventname:<function>` pair whereas when using reference it has to be in the format `reference: {eventname:<function>, eventname2: <function>}`.
+      Note how "Component event" is just an `eventname:<function>` pair whereas when using a reference it has to be in the format `reference: {eventname:<function>, eventname2: <function>, ...}`.
     
     ii. CSS selector. Eg:
 ```js
@@ -126,6 +126,6 @@ this.addListeners({
     scope: this
 });
 ```
-Note that the CSS selector is in parentheses (this is to differentiate between a reference and a CSS selector).
+Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
 
 That's all for this tutorial.
