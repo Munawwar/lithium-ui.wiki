@@ -66,6 +66,8 @@ Then write the body of the index.html.template file.
 </body>
 ```
 
+Note that <x-lui-button> is a LUI Component. It will be constructed and instantiated by the template engine.
+
 Finally add the following to the callback function of require() in boot.js:
 ```js
 require([
@@ -82,11 +84,11 @@ require([
 });
 ```
 
-Breakdown of the application boot code:
+Explanation of what we did there in the application boot code:
 
-1. Move the template into a DocumentFragment and create an instance of Lui.Template.
-2. Use template to create an instance of Lui.Template.View. (Template and View are separated so that a view can be created from a template when an instance of a component is created...more on that in future tutorials).
-3. Render the view instance to document.
+1. Moved the template into a DocumentFragment and created an instance of Lui.Template.
+2. Used template to create an instance of Lui.Template.View. (Template and View are separated so that a view can be created from a template when an instance of a component is created...more on that in future tutorials).
+3. Rendered the view instance to document.
 
 Now, it's time to build the index.html file and to view it on a browser:
 ```
