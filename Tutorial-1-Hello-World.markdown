@@ -72,31 +72,30 @@ require([
 ...
 ], function($, _2, _3, Lui, _5, _6, app) {
     $(document).ready(function () {
-        var df = document.createDocumentFragment(),
-            template, view;
-
+        var df = document.createDocumentFragment();
         df.appendChild(document.body.firstElementChild);
-        template = new Lui.Template(df);
-        view = new Lui.Template.View(template, {});
+
+        var template = new Lui.Template(df),
+            view = new Lui.Template.View(template, {});
         document.body.appendChild(view.render());
     });
 });
 ```
+
+Breakdown of the application boot code:
+
+1. Move the template into a DocumentFragment and create an instance of Lui.Template.
+2. Use template to create an instance of Lui.Template.View. (Template and View are separated so that a view can be created from a template when an instance of a component is created...more on that in future tutorials).
+3. Render the view instance to document.
 
 Now, it's time to build the index.html file and to view it on a browser:
 ```
 node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
 ```
 
-Tada!
+Tada! Here is how it looks:
 
 ![preview](images/tutorial-1-preview.png)
-
-Note that the initialization of the UI is a 3 step process:
-
-1. Move the template into a DocumentFragment and create an instance of Lui.Template.
-2. Use template to create an instance of Lui.Template.View. (Template and View are separated so that a view can be created from a template when an instance of a component is created...more on that later).
-3. Render to document.
 
 Finally you can make the production build with:
 ```
