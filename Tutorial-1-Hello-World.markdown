@@ -55,14 +55,14 @@ define(function () {
 Then write the body of the index.html.template file.
 ```html
 <body class="vflex">
-    <x-lui-box class="flex hflex">
+    <div class="flex hflex">
         <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
         <div class="flex" style="margin-left: 20px;">
             Main content
             <br/>
             <x-lui-button>Click me</x-lui-button>
         </div>
-    </x-lui-box>
+    </div>
 </body>
 ```
 
@@ -72,15 +72,13 @@ require([
 ...
 ], function($, _2, _3, Lui, _5, _6, app) {
     $(document).ready(function () {
-        //Parse App UI to give plain JavaScript Object configs.
-        var componentConfigs = Lui.makeConfigFromView(document.body);
+        var df = document.createDocumentFragment(),
+            template, view;
 
-        //Create component instances
-        var componentInstances = Lui.create(componentConfigs);
-
-        //Render the UI
-        document.body.removeChild(document.body.firstElementChild);
-        Lui.render(document.body, componentInstances);
+        df.appendChild(document.body.firstElementChild);
+        template = new Lui.Template(df);
+        view = new Lui.Template.View(template, {});
+        document.body.appendChild(view.render());
     });
 });
 ```
@@ -96,34 +94,9 @@ Tada!
 
 Note that the initialization of the UI is a 3 step process:
 
-1. Make component configuration object from the static HTML markup.
-2. Use the config to create instances of the components.
+1. Move the template into a DocumentFragment and create an instance of Lui.Template.
+2. Use template to create an instance of Lui.Template.View. (Template and View are separated so that a view can be created from a template when an instance of a component is created...more on that later).
 3. Render to document.
-
-We could have avoided step 1 if we did everything in JS:
-```js
-...
-var component = new Lui.Box({
-  cls: 'flex hflex'
-  items: [
-    '<div class="sidebar">Sidebar</div>',
-    '<div class="flex">\
-       Main content\
-       <br/>',
-    {
-      type: 'Lui.Button',
-      label: 'Click me'
-    },
-    '</div>'
-  ]
-});
-var componentInstances = [component];
-...
-```
-But that doesn't look nice in this case for a number of reasons:
-
-1. We aren't doing anything "dynamic". So this isn't a good use case for doing all of it in JS.
-2. Don't like entire views written in JS when the view written in HTML looks nicer.
 
 Finally you can make the production build with:
 ```
