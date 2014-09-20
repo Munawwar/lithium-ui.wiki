@@ -128,4 +128,4 @@ this.addListeners({
 ```
 Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
 
-That's all for this tutorial.
+That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and about keeping view updated using Observables.
