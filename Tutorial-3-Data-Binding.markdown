@@ -1,5 +1,5 @@
-Templating
-=======
+##### Templating
+
 
 A component's view can access any property of the component using KnockoutJS-ish binding syntax.
 
@@ -32,8 +32,7 @@ KO's template binding constructs the template using 'id' attribute on script tag
 But LUI's template engine doesn't constructs the template, rather it needs an instance of Lui.Template as a property in the ViewModel (component).
 This way of stitching templates togeather helps in inheriting parts of a component's view as well.
 
-Observables
-=======
+##### Observables
 
 LUI helps in keeping view updated as your data changes using Observables.
 ```
