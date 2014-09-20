@@ -1,6 +1,44 @@
-In the first two tutorials, our views have been static so far..i.e the view didn't have any updatable sections.
-Most of the time our components (the View Model) holds data which you'd want to show.
+Templating
+=====
 
-LUI templates took inspiration from KnockoutJS binding syntax and implemented many of their bindings with the same syntax. So if you already know KO, then this will be easy for you.
+A component's view can access any property of the component using KnockoutJS-ish binding syntax.
 
-...TODO..
+Lets add some properties to app.View component's constructor so that we can show them in the view:
+```
+   this.groceryList = ['Apple', 'Orange'];
+```
+
+Now update the relavent section of View.html with the following:
+```
+    ...
+    <div class="hflex" style="margin-left: 20px;">
+        <div data-bind="foreach: groceryList">
+            <div data-bind="text: $data"></div>
+        </div>
+    </div>
+    ...
+```
+
+Refresh the browser and you'd see the new view.
+
+LUI templates supports KnockoutJS 3.2's text,attr,if,ifnot,foreach,html,css,style and with bindings on HTML elements and
+containerless text,if,ifnot,foreach and with bindings. Also supports all the binding contexts as KO 3.2.
+
+template binding is little different with LUI. It is used as follows:
+```
+<!-- ko template: somePropertyInComponent --><!-- ko -->
+```
+KO's template binding constructs the template using 'id' attribute on script tags.
+But LUI's template engine doesn't constructs the template, rather it needs an instance of Lui.Template as a property in the ViewModel (component).
+This way of stitching templates togeather helps in inheriting parts of a component's view as well.
+
+Observables
+=====
+
+LUI helps in keeping view updated as your data changes using Observables.
+```
+    this.groceryList = Lui.ObservableArray(['Apple', 'Orange']);
+```
+
+Now you can use push,pop,splice,shift,unshift,sort,reverse or remove method on the ObservableArray and it will automatically update the view.
+ObservableArray.count() method can be used to get the length of the array (Since ObservableArray is a function, ObservableArray.length cannot be used).
