@@ -4,12 +4,12 @@
 A component's view can access any property of the component using KnockoutJS-ish binding syntax.
 
 Lets add some properties to app.View component's constructor so that we can show them in the view:
-```
+```js
    this.groceryList = ['Apple', 'Orange'];
 ```
 
 Now update the relavent section of View.html with the following:
-```
+```html
     ...
     <div class="hflex" style="margin-left: 20px;">
         <div data-bind="foreach: groceryList">
@@ -25,7 +25,7 @@ LUI templates supports KnockoutJS 3.2's text,attr,if,ifnot,foreach,html,css,styl
 containerless text,if,ifnot,foreach and with bindings. Also supports all the binding contexts as KO 3.2.
 
 template binding is little different with LUI. It is used as follows:
-```
+```html
 <!-- ko template: somePropertyInComponent --><!-- ko -->
 ```
 KO's template binding constructs the template using 'id' attribute on script tags.
@@ -35,7 +35,7 @@ This way of stitching templates togeather helps in inheriting parts of a compone
 ### Observables
 
 LUI helps in keeping view updated as your data changes using Observables.
-```
+```js
     this.groceryList = Lui.ObservableArray(['Apple', 'Orange']);
 ```
 
