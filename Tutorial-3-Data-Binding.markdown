@@ -40,4 +40,4 @@ LUI helps in keeping view updated as your data changes using Observables.
 ```
 
 Now you can use push,pop,splice,shift,unshift,sort,reverse or remove method on the ObservableArray and it will automatically update the view.
-ObservableArray.count() method can be used to get the length of the array (Since ObservableArray is a function, ObservableArray.length cannot be used).
+ObservableArray.count() method can be used to get the length of the array.
