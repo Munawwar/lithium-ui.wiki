@@ -1,5 +1,5 @@
 Templating
-=====
+=======
 
 A component's view can access any property of the component using KnockoutJS-ish binding syntax.
 
@@ -33,7 +33,7 @@ But LUI's template engine doesn't constructs the template, rather it needs an in
 This way of stitching templates togeather helps in inheriting parts of a component's view as well.
 
 Observables
-=====
+=======
 
 LUI helps in keeping view updated as your data changes using Observables.
 ```
