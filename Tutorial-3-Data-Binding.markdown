@@ -41,3 +41,9 @@ LUI helps in keeping view updated as your data changes using Observables.
 
 Now you can use push,pop,splice,shift,unshift,sort,reverse or remove method on the ObservableArray and it will automatically update the view.
 ObservableArray.count() method can be used to get the length of the array.
+
+ObservableArray is used only on arrays. To make a primitive value (like string,number..) observable use Lui.Observable() instead.
+
+For plain objects, one needs to make each property of the object an Observable. Lui.toObservable(obj) is a function that helps in the conversion.
+
+Lui.isObservable(o) can be used check whether an object is a LUI observable or not.
