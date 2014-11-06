@@ -7,9 +7,7 @@ Long Answer:
 
 At work I've been using ExtJS 3 for a long time. I liked their component architecture which is great for creating UI on-the-fly. However Ext3 is old and not using modern HTML5 features.
 
-I looked into completely different technologies to see how they build UIs, example .Net WPF, [Kivy](http://kivy.org/) and GTK+Glade. Of which I liked WPFs XAML and it's expressive UI building syntax and Kivy with their KV language for similar purpose. These speed up development a lot and that's when I realized that the JS and HTML world is lacking stuff like these.
-
-This UI library is a combination of ideas that I picked from the above mentioned libraries and a few more with a JS,HTML twist.
+I looked into KnockoutJS and like their templating syntax. However KO is a library, not a framework. I've recognized some added benefits of combining a templating engine such as that of KOs with a component architecture as that of Exts to make a more integrated tool.
 
 Design motivation
 --------
