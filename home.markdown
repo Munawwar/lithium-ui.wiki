@@ -46,6 +46,6 @@ Lithium UI Example
 
 Tutorial
 ------
-* [Hello world](Tutorial-1-Hello-World)
-* [Writing components](Tutorial-2-Write-a-Component)
-* [Data-Binding](Tutorial-3-Data-Binding)
+- [Hello world](Tutorial-1-Hello-World)
+- [Writing components](Tutorial-2-Write-a-Component)
+- [Data-Binding](Tutorial-3-Data-Binding)
