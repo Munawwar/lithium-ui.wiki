@@ -42,9 +42,10 @@ Here:
   * hard-coded function name is added "API" for the consumer of the component to remember
   * how to attach multiple event handlers to one component from different parts of your app?
 
-With LUI, one would add event listeners as an anonymous function with `component.addListeners(..)`.
+With LUI, one would add event listeners as an anonymous function with `component.addListeners(..)` method.
 
 #### No ko.computed - one less thing to think about
 An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, as long as an observable is used directly or indirectly (like if you use a function that in turn uses observables) by a template, all the observables called will be tracked as dependency of the specific bindings.
-However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in the view). But even though there may be use cases for data-to-data changes, I consider it outside the scope of a UI framework. It could be a library on its own.
+
+However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in the view). But even though there may be use cases for data-to-data changes, I consider this to be outside the scope of a UI framework. It could be a library on its own.
 
