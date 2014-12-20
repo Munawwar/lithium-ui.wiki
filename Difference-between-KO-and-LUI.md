@@ -1,0 +1,52 @@
+#1 difference is that LUI is a framework and KO is a library.
+This means that in addition to a templating/binding engine LUI gives a thin component framework to work with. This gives cleaner code.
+
+## Pros and Cons of LUI over KO
+
+#### Inheritance and the new template binding
+With KO template binding find's the template using an id to it's script tag. With LUI, the template binding syntax takes an instance of a Lui.Template.
+
+The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template.
+This can be used by components to inherit the parent component's template.
+When used wisely, one can make parts of a template changable by the derived component, without the derived component having to reuse the base components template.
+
+For example, the following is the template for Lui.Component:
+```
+<script type="text/html" data-outer="Lui.Component">
+    <div data-bind="attr: {id: id, data-type: type, class: getCssClass(), style: style}">
+        <!-- ko template: innerTpl --><!-- /ko -->
+    </div>
+</script>
+```
+Any component inheriting Lui.Component don't need to rewrite the wrapper div that would be common for many components of an app. Rather the derived component, only need to define innerTpl.
+```
+<script type="text/html" data-inner="web.myComponent">
+    <label>Note data-inner.</label>
+</script>
+```
+Lui.Component by default has code that would fetch the inner template using the derived class name and data-inner attributes of the script tag and the template engine would stitch the parent component wrapper div with the inner template to create the final template.
+
+#### More control over component render
+LUI component framework gives good control over the render of the component. KO still (doesn't give an afterRender event for it's components)[https://github.com/knockout/knockout/issues/1475].
+With LUI, you can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
+Or alternatively listen to the 'afterrender' event triggered by the component instance (`componentInstance.on('afterRender', function () { /*code goes here*/ })`;
+
+#### Render to DocumentFragment - Makes markup testing a lot easier with NodeJS.
+LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
+APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.
+
+#### Event handling
+A template for a button component in KO would look like:
+```
+<button data-bind="click: myClickHandler, if: hasChanges()">Edit</button>
+```
+Here:
+  * hard-coded function name is added "API" for the consumer of the component to remember
+  * how to attach multiple event handlers to one component from different parts of your app?
+
+With LUI, one would add event listeners as an anonymous function with `component.addListeners(..)`.
+
+#### No ko.computed - one less thing to think about
+An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, as long as an observable is used directly or indirectly (like if you use a function that in turn uses observables) by a template, all the observables called will be tracked as dependency of the specific bindings.
+However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in the view). But even though there may be use cases for data-to-data changes, I consider it outside the scope of a UI framework. It could be a library on its own.
+
