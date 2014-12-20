@@ -34,7 +34,7 @@ LUI component architecture is designed in a way that makes it possible to render
 APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.
 
 #### Event handling
-A template for a button component in KO would look like:
+A template for a button component in KO would look like this:
 ```
 <button data-bind="click: myClickHandler, if: hasChanges()">Edit</button>
 ```
