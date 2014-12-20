@@ -6,7 +6,7 @@ This means that in addition to a templating/binding engine LUI gives a thin comp
 With KO, a template binding finds the template using an id to it's script tag. With LUI, the template binding syntax takes an instance of a Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template.
 
 This can be used by components to inherit the base component's template.
-When used wisely, one can make parts of a template changeable by derived component, so that the derived component can reuse parts of the base component's template.
+When used wisely, one can make parts of a template changeable by a derived component, so that the derived component can reuse parts of the base component's template.
 
 For example, the following is the template for Lui.Component:
 ```
@@ -16,18 +16,18 @@ For example, the following is the template for Lui.Component:
     </div>
 </script>
 ```
-Any component inheriting Lui.Component don't need to rewrite the wrapper div that would be common for many components of an app. Rather the derived component, only need to define innerTpl.
+Any component inheriting Lui.Component don't need to rewrite the wrapper div that would be common for many components of an app. Rather the derived component, only needs to define innerTpl.
 ```
 <script type="text/html" data-inner="web.myComponent">
     <label>Note data-inner.</label>
 </script>
 ```
-Lui.Component by default has code that would fetch the inner template using the derived class name and data-inner attributes of the script tag and the template engine would stitch the parent component wrapper div with the inner template to create the final template.
+Lui.Component by default has code that would fetch the inner template using the derived class name and data-inner attributes of the script tag and the template engine would stitch the base template wrapper div with the inner template to create the final template.
 
 #### More control over component render
 LUI component framework gives good control over the render of the component. KO still (doesn't give an afterRender event for it's components)[https://github.com/knockout/knockout/issues/1475].
 With LUI, you can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
-Or alternatively listen to the 'afterrender' event triggered by the component instance (`componentInstance.on('afterRender', function () { /*code goes here*/ })`;
+Or alternatively listen to the 'afterrender' event triggered by the component instance - `componentInstance.on('afterRender', function () { /*code goes here*/ });`
 
 #### Render to DocumentFragment - Makes markup testing a lot easier with NodeJS.
 LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
