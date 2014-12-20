@@ -1,5 +1,5 @@
-#1 difference is that LUI is a framework and KO is a library.
-This means that in addition to a templating/binding engine LUI gives a thin component framework to work with. This gives cleaner code.
+The main difference is that LUI is a framework and KO is a library.
+This means that in addition to a templating/binding engine LUI gives a thin component framework to work with. This integration between component and template engine gives cleaner code and makes it easier to write your view models (which LUI calls "components").
 
 ## Pros and Cons of LUI over KO
 
