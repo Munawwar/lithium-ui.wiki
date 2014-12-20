@@ -1,6 +1,6 @@
 #### Library vs Framework
 The main difference is that LUI is a framework and KO is a library.
-This means that in addition to a templating/binding engine LUI gives a thin component framework to work with. This integration between component and template engine gives cleaner code and makes it easier to write your view models (which LUI calls "components").
+This means that in addition to a templating/binding engine LUI gives a thin component framework to work with. This integration between component and template engine gives cleaner code and makes it easier to write your view models (which, by the way, LUI calls them "components").
 
 #### Inheritance and the new template binding
 With KO template binding find's the template using an id to it's script tag. With LUI, the template binding syntax takes an instance of a Lui.Template.
