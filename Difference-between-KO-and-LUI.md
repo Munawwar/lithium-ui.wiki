@@ -25,7 +25,7 @@ Any component inheriting Lui.Component don't need to rewrite the wrapper div tha
 Lui.Component by default has code that would fetch the inner template using the derived class name and data-inner attributes of the script tag and the template engine would stitch the base template wrapper div with the inner template to create the final template.
 
 #### More control over component render
-LUI component framework gives good control over the render of the component. KO still (doesn't give an afterRender event for it's components)[https://github.com/knockout/knockout/issues/1475].
+LUI component framework gives good control over the render of the component. KO still [doesn't give an afterRender event for it's components](https://github.com/knockout/knockout/issues/1475).
 With LUI, you can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
 Or alternatively listen to the 'afterrender' event triggered by the component instance - `componentInstance.on('afterRender', function () { /*code goes here*/ });`
 
