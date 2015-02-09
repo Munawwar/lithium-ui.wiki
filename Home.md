@@ -1,3 +1,5 @@
+For a summary on the differences between KnockoutJS and Lithium UI check [this page](Difference-between-KO-and-LUI).
+
 Tutorial
 ------
 1. [Hello world](Tutorial-1-Hello-World)
