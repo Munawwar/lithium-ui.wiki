@@ -51,5 +51,30 @@ With LUI, one would add event listeners as an anonymous function with `component
 #### No ko.computed - one less thing to think about
 An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, as long as an observable is used directly or indirectly (like if you use a function that in turn uses observables) by a template, all the observables called will be tracked as dependency of the specific bindings.
 
+Example taken from KO documentation
+```javacript
+function AppViewModel() {
+    this.firstName = ko.observable('Bob');
+    this.lastName = ko.observable('Smith');
+ 
+    this.fullName = ko.computed(function() {
+        return this.firstName() + " " + this.lastName();
+    }, this);
+}
+```
+```html
+The name is <span data-bind="text: fullName"></span>
+```
+With LUI the above example would be modified to:
+```
+    ...
+    this.getFullName = function() {
+        return this.firstName() + " " + this.lastName();
+    };
+```
+```html
+The name is <span data-bind="text: getFullName()"></span>
+```
+
 However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in the view). But even though there may be use cases for data-to-data changes, I consider this to be outside the scope of a UI framework. It could be a library on its own.
 
