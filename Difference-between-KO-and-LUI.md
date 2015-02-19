@@ -76,5 +76,5 @@ With LUI the above example would be modified to:
 The name is <span data-bind="text: getFullName()"></span>
 ```
 
-However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in the view). But even though there may be use cases for data-to-data changes, I consider this to be outside the scope of a UI framework. It could be a library on its own.
+However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in a view). But even though there may be use cases for data-to-data changes, I consider this to be outside the scope of a UI framework. It could be a library on its own.
 
