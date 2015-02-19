@@ -54,8 +54,8 @@ define(function () {
 
 Then write the body of the index.html.template file.
 ```html
-<body class="vflex">
-    <div class="flex hflex">
+<body class="vbox">
+    <div class="flex hbox">
         <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
         <div class="flex" style="margin-left: 20px;">
             Main content
