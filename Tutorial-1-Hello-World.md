@@ -2,7 +2,7 @@ Here you will learn how to begin writing an App with Lithium UI. It will also co
 
 ### Dependencies
 
-LUI depends on jQuery, [Lithium](https://github.com/Munawwar/Lithium) and [Htmlizer](https://github.com/Munawwar/htmlizer/).
+LUI depends on jQuery and [Lithium](https://github.com/Munawwar/Lithium).
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [requirejs-tpl](https://github.com/One-com/requirejs-tpl) for dependency management.
 
