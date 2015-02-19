@@ -87,7 +87,7 @@ If you've seen ExtJS 3 in the past then you'd see some similarities between the 
 There are 2 types of events one can listen to:
 
 1. Non-DOM events (also known as "Component events"): This is done with `eventname: <function>` pairs. Eg:
-```js
+   ```js
 this.addListeners({
     "afterrender": function () {
         console.log('afterrender event fired');
@@ -100,7 +100,7 @@ this.addListeners({
 
     i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.rootEl".
       Combining the previous two examples, we'd get the following:
-```js
+    ```js
 this.addListeners({
     "afterrender": function () {
         console.log('afterrender event fired');
@@ -116,7 +116,7 @@ this.addListeners({
       Note how "Component event" is just an `eventname:<function>` pair whereas when using a reference it has to be in the format `reference: {eventname:<function>, eventname2: <function>, ...}`.
     
     ii. CSS selector. Eg:
-```js
+    ```js
 this.addListeners({
     '(button[ref="myBtn"])': {
         click: function () {
