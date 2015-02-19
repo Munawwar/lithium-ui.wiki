@@ -52,7 +52,7 @@ With LUI, one would add event listeners as an anonymous function with `component
 An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, as long as an observable is used directly or indirectly (like if you use a function that in turn uses observables) by a template, all the observables called will be tracked as dependency of the specific bindings.
 
 Example taken from KO documentation:
-```javacript
+```javascript
 function AppViewModel() {
     this.firstName = ko.observable('Bob');
     this.lastName = ko.observable('Smith');
@@ -66,8 +66,8 @@ function AppViewModel() {
 The name is <span data-bind="text: fullName"></span>
 ```
 With LUI the above example would be modified to:
-```
-    ...
+```javascript
+
     this.getFullName = function() {
         return this.firstName() + " " + this.lastName();
     };
