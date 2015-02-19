@@ -40,7 +40,7 @@ APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be r
 #### Event handling
 A template for a button component in KO would look like this:
 ```html
-<button data-bind="click: myClickHandler, if: hasChanges()">Edit</button>
+<button data-bind="click: myClickHandler, if: hasChanges()">Save</button>
 ```
 Here:
   * hard-coded function name is added "API" for the consumer of the component to remember
