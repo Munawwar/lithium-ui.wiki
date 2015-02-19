@@ -11,7 +11,7 @@ Lets add some properties to app.View component's constructor so that we can show
 Now update the relavent section of View.html with the following:
 ```html
     ...
-    <div class="hflex" style="margin-left: 20px;">
+    <div class="hbox" style="margin-left: 20px;">
         <div data-bind="foreach: groceryList">
             <div data-bind="text: $data"></div>
         </div>
