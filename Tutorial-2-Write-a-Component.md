@@ -34,8 +34,8 @@ data-inner="app.View" indicates that this is the inner HTML of an app.View compo
 
 Modify the &lt;body&gt; of index.html.template file:
 ```html
-<body class="vflex">
-  <x-app-view class="flex hflex"></x-app-view>
+<body class="vbox">
+  <x-app-view class="flex hbox"></x-app-view>
 </body>
 ```
 
