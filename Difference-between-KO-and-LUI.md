@@ -13,7 +13,7 @@ With KO, a template binding finds the template using an id to it's script tag. W
 When used wisely, one can make parts of a template changeable by a derived component, so that the derived component can reuse parts of the base component's template.
 
 For example, the following is the template for Lui.Component:
-```
+```html
 <script type="text/html" data-outer="Lui.Component">
     <div data-bind="attr: {id: id, data-type: type, class: getCssClass(), style: style}">
         <!-- ko template: innerTpl --><!-- /ko -->
@@ -21,7 +21,7 @@ For example, the following is the template for Lui.Component:
 </script>
 ```
 Any component inheriting Lui.Component don't need to rewrite the wrapper div that would be common for many components of an app. Rather the derived component, only needs to define innerTpl.
-```
+```html
 <script type="text/html" data-inner="web.myComponent">
     <label>Note data-inner.</label>
 </script>
@@ -39,7 +39,7 @@ APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be r
 
 #### Event handling
 A template for a button component in KO would look like this:
-```
+```html
 <button data-bind="click: myClickHandler, if: hasChanges()">Edit</button>
 ```
 Here:
