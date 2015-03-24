@@ -11,7 +11,8 @@ Another example is the addition of a special "ref" attribute that can be added t
 Now the parent component instance can access the button instance as `this.myBtn` within it. Now the parent can use the API of the child component as well.
 
 #### One-way binding
-LUI currently only supports one-way binding. Libraries like ReactJS advocates one-way binding and mentions that it makes code more understandable and easier to maintain. Two-way binding may be supported in future as a plugin (like how ReactLink does).
+LUI currently only supports one-way binding. Libraries like ReactJS advocates one-way binding and mentions that it makes code more easier to understand and easier to maintain.
+Two-way binding may be supported in future as a plugin (like how ReactLink does).
 
 #### Inheritance and the new template binding
 With KO, a template binding finds the template using an id to it's script tag. With LUI, the template binding syntax takes an instance of a Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template. This gives two advantages
