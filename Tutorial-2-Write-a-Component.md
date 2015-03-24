@@ -26,7 +26,7 @@ Create app/View.html file and write the view template:
    <div class="flex" style="margin-left: 20px;">
       Main content
       <br/>
-      <x-lui-button>Click me</x-lui-button>
+      <lui-button>Click me</lui-button>
    </div>
 </script>
 ```
@@ -35,7 +35,7 @@ data-inner="app.View" indicates that this is the inner HTML of an app.View compo
 Modify the &lt;body&gt; of index.html.template file:
 ```html
 <body class="vbox">
-  <x-app-view class="flex hbox"></x-app-view>
+  <app-view class="flex hbox"></app-view>
 </body>
 ```
 
@@ -59,7 +59,7 @@ Let's add an event handler to that button, by modifying app/View.js and it's tem
 ```html
 <script type="text/html" data-inner="app.View">
 ...
-      <x-lui-button ref="myBtn">Click me</x-lui-button>
+      <lui-button ref="myBtn">Click me</lui-button>
 ...
 </script>
 ```
@@ -71,7 +71,7 @@ We added a "ref" attribute to the button, so that we can use the reference to re
         constructor: function (cfg) {
             this.super(arguments);
             this.addListeners({
-                "myBtn.rootEl": {
+                "myBtn.el": {
                     click: function () {
                         console.log('Hey! Stop clicking me');
                     }
@@ -98,14 +98,14 @@ this.addListeners({
 
 2. DOM events: This can be done in two ways:
 
-    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.rootEl".
+    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.el".
       Combining the previous two examples, we'd get the following:
     ```js
 this.addListeners({
     "afterrender": function () {
         console.log('afterrender event fired');
     },
-    "myBtn.rootEl": {
+    "myBtn.el": {
         click: function () {
             console.log('Hey! Stop clicking me');
         }
