@@ -60,13 +60,13 @@ Then write the body of the index.html.template file.
         <div class="flex" style="margin-left: 20px;">
             Main content
             <br/>
-            <x-lui-button>Click me</x-lui-button>
+            <lui-button>Click me</lui-button>
         </div>
     </div>
 </body>
 ```
 
-Note that <x-lui-button> is a LUI Component. It will be constructed and instantiated by the template engine.
+Note that <lui-button> is a LUI Component. It will be constructed and instantiated by the template engine.
 
 Finally add the following to the callback function of require() in boot.js:
 ```js
