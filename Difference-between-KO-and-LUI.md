@@ -2,13 +2,13 @@
 The main difference is that LUI is a framework and KO is a library.
 This means that in addition to a templating/binding engine LUI gives a thin base class (or base "view model") to work with. This tighter integration between view model (LUI calls them "components") and template engine gives cleaner code and makes it easier to write your app logic.
 
-One example of tight integration is removing the need to explicitly pass data to the templating engine. On declaring a component class and a template (with certain convention), any instance of the component will automatically pass itself to the template during render.
+One example of tight integration is removing the need to explicitly pass data to the templating engine. An instance of a component will automatically pass itself to the template during render.
 
-Another example is the addition of a special "ref" attribute to component declaration in templates.
+Another example is the addition of a special "ref" attribute that can be added to component elements in templates.
 ```html
-<x-lui-button ref="myBtn"></x-lui-button>
+<lui-button ref="myBtn"></lui-button>
 ```
-The defined name will make the component instance accessible from within the parent component instance (as `this.myBtn`).
+Now the parent component instance can access the button instance as `this.myBtn` within it. Now the parent can use the API of the child component as well.
 
 #### One-way binding
 LUI currently only supports one-way binding. Recent trends among UI libraries (like ReactJS) are also moving away from two-way binding. Two-way binding may be supported in future as a plugin (like ReactLink).
