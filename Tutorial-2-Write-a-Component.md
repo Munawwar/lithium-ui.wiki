@@ -111,8 +111,7 @@ this.on({
 
     i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn".
        Combining the previous two examples, we'd get the following:
-
-```js
+    ```js
 this.on({
     $afterrender: function () {
         console.log('afterrender event fired');
@@ -130,8 +129,7 @@ this.on({
 ```
     
     ii. CSS selector. Eg:
-
-```js
+    ```js
 this.on({
     '(button[ref="myBtn"])': {
         click: function () {
@@ -141,7 +139,6 @@ this.on({
     scope: this
 });
 ```
-
-        Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
+    Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
 
 That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and about keeping view updated using Observables.
