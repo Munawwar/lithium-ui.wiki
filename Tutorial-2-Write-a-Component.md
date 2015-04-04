@@ -68,10 +68,10 @@ We added a "ref" attribute to the button, so that we can use the reference to re
 //app.View.js
 ...
     app.View = Lui.extend('app.View', Lui.Box, {
-        constructor: function (cfg) {
+        constructor: function () {
             this.super(arguments);
-            this.addListeners({
-                "myBtn.el": {
+            this.on({
+                myBtn: {
                     click: function () {
                         console.log('Hey! Stop clicking me');
                     }
@@ -86,11 +86,22 @@ If you've seen ExtJS 3 in the past then you'd see some similarities between the 
 
 There are 2 types of events one can listen to:
 
-1. Non-DOM events (also known as "Component events"): This is done with `eventname: <function>` pairs. Eg:
+1. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
    ```js
-this.addListeners({
-    "afterrender": function () {
+this.on({
+    $afterrender: function () {
         console.log('afterrender event fired');
+    },
+    scope: this
+});
+```
+In the above example the component is listening to it's own `afterrender` event. A component can also listen to a child component's Pubsub events. Taking the button example:
+```js
+this.on({
+    myBtn: {
+        $afterrender: function () {
+            console.log('afterrender event fired');
+        }
     },
     scope: this
 });
@@ -98,14 +109,17 @@ this.addListeners({
 
 2. DOM events: This can be done in two ways:
 
-    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn.el".
+    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn".
       Combining the previous two examples, we'd get the following:
     ```js
-this.addListeners({
-    "afterrender": function () {
+this.on({
+    $afterrender: function () {
         console.log('afterrender event fired');
     },
-    "myBtn.el": {
+    myBtn: {
+        $afterrender: function () {
+            console.log('afterrender event fired');
+        },
         click: function () {
             console.log('Hey! Stop clicking me');
         }
@@ -113,11 +127,10 @@ this.addListeners({
     scope: this
 });
 ```
-      Note how "Component event" is just an `eventname:<function>` pair whereas when using a reference it has to be in the format `reference: {eventname:<function>, eventname2: <function>, ...}`.
     
     ii. CSS selector. Eg:
     ```js
-this.addListeners({
+this.on({
     '(button[ref="myBtn"])': {
         click: function () {
             console.log('Hey! Stop clicking me');
