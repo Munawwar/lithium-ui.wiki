@@ -112,21 +112,21 @@ this.on({
     i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn".
        Combining the previous two examples, we'd get the following:
     ```js
-this.on({
-    $afterrender: function () {
-        console.log('afterrender event fired');
-    },
-    myBtn: {
+    this.on({
         $afterrender: function () {
             console.log('afterrender event fired');
         },
-        click: function () {
-            console.log('Hey! Stop clicking me');
-        }
-    },
-    scope: this
-});
-```
+        myBtn: {
+            $afterrender: function () {
+                console.log('afterrender event fired');
+            },
+            click: function () {
+                console.log('Hey! Stop clicking me');
+            }
+        },
+        scope: this
+    });
+    ```
     
     ii. CSS selector. Eg:
     ```js
