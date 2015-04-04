@@ -14,6 +14,36 @@ Now the parent component instance can access the button instance as `this.myBtn`
 LUI currently only supports one-way binding. Libraries like ReactJS advocates one-way binding and mentions that it makes code more easier to understand and easier to maintain.
 Two-way binding may be supported in future as a plugin (like how ReactLink does).
 
+#### No ko.computed - one less thing to think about
+An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, all the observables called directly or indirectly (like if you use a function that in turn uses observables even deep in the call stack) by a template will be tracked as dependency of the specific bindings.
+
+Example taken from KO documentation:
+```javascript
+function AppViewModel() {
+    this.firstName = ko.observable('Bob');
+    this.lastName = ko.observable('Smith');
+ 
+    this.fullName = ko.computed(function() {
+        return this.firstName() + " " + this.lastName();
+    }, this);
+}
+```
+```html
+The name is <span data-bind="text: fullName"></span>
+```
+With LUI the above example would be modified to:
+```javascript
+
+    this.getFullName = function() {
+        return this.firstName() + " " + this.lastName();
+    };
+```
+```html
+The name is <span data-bind="text: getFullName()"></span>
+```
+
+However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in a view). But even though there may be use cases for data-to-data changes, I consider this to be outside the scope of a UI framework. It could be a library on its own.
+
 #### Inheritance and the new template binding
 With KO, a template binding finds the template using an id to it's script tag. With LUI, the template binding syntax takes an instance of a Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template. This gives two advantages
 
@@ -48,11 +78,6 @@ Think of how advantageous this feature would be when say creating a base class f
 ```
 Then you could add the JS for managing window positioning etc, without having to rewrite that for derived classes. Ofcourse alternatively you could have done this with DOM, but is DOM API this expressive in syntax (even with jQuery)?
 
-#### More control over component render
-LUI component framework gives good control over the render of the component. KO still [doesn't give an afterRender event for it's components](https://github.com/knockout/knockout/issues/1475).
-With LUI, you can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
-Or alternatively listen to the 'afterrender' event triggered by the component instance - `componentInstance.on({$afterRender': function () { /*code goes here*/ });`
-
 #### Render to DocumentFragment - Makes markup testing a lot easier with NodeJS.
 LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
 APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.
@@ -67,35 +92,9 @@ Here:
   * hard-coded function name is added "API" for the consumer of the component to remember
   * how to attach multiple event handlers to one component from different parts of your app?
 
-With LUI, one would add event listeners as an anonymous function with `component.addListeners(..)` method.
+With LUI, one would add event listeners as an anonymous function with `component.on(..)` method.
 
-#### No ko.computed - one less thing to think about
-An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, all the observables called directly or indirectly (like if you use a function that in turn uses observables even deep in the call stack) by a template will be tracked as dependency of the specific bindings.
-
-Example taken from KO documentation:
-```javascript
-function AppViewModel() {
-    this.firstName = ko.observable('Bob');
-    this.lastName = ko.observable('Smith');
- 
-    this.fullName = ko.computed(function() {
-        return this.firstName() + " " + this.lastName();
-    }, this);
-}
-```
-```html
-The name is <span data-bind="text: fullName"></span>
-```
-With LUI the above example would be modified to:
-```javascript
-
-    this.getFullName = function() {
-        return this.firstName() + " " + this.lastName();
-    };
-```
-```html
-The name is <span data-bind="text: getFullName()"></span>
-```
-
-However the advantage of ko.computed is that one can use it to track non-view related changes (like to change data by tracking changes to other data, without ever using it directly or indirectly in a view). But even though there may be use cases for data-to-data changes, I consider this to be outside the scope of a UI framework. It could be a library on its own.
-
+#### More control over component render
+LUI component framework gives good control over the render of the component. KO still [doesn't give an afterRender event for it's components](https://github.com/knockout/knockout/issues/1475).
+With LUI, you can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
+Or alternatively listen to the 'afterrender' event triggered by the component instance - `componentInstance.on({$afterRender': function () { /*code goes here*/ });`
