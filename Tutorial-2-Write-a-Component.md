@@ -87,7 +87,7 @@ If you've seen ExtJS 3 in the past then you'd see some similarities between the 
 There are 2 types of events one can listen to:
 
 1. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
-   ```js
+```js
 this.on({
     $afterrender: function () {
         console.log('afterrender event fired');
