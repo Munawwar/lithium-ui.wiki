@@ -87,7 +87,7 @@ If you've seen ExtJS 3 in the past then you'd see some similarities between the 
 There are 2 types of events one can listen to:
 
 1. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
-```js
+   ```js
 this.on({
     $afterrender: function () {
         console.log('afterrender event fired');
@@ -95,8 +95,8 @@ this.on({
     scope: this
 });
 ```
-In the above example the component is listening to it's own `afterrender` event. A component can also listen to a child component's Pubsub events. Taking the button example:
-```js
+   In the above example the component is listening to it's own `afterrender` event. A component can also listen to a child component's Pubsub events. Taking the button example:
+   ```js
 this.on({
     myBtn: {
         $afterrender: function () {
@@ -110,8 +110,8 @@ this.on({
 2. DOM events: This can be done in two ways:
 
     i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn".
-      Combining the previous two examples, we'd get the following:
-    ```js
+       Combining the previous two examples, we'd get the following:
+       ```js
 this.on({
     $afterrender: function () {
         console.log('afterrender event fired');
@@ -129,7 +129,7 @@ this.on({
 ```
     
     ii. CSS selector. Eg:
-    ```js
+        ```js
 this.on({
     '(button[ref="myBtn"])': {
         click: function () {
@@ -139,6 +139,6 @@ this.on({
     scope: this
 });
 ```
-Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
+        Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
 
 That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and about keeping view updated using Observables.
