@@ -79,7 +79,9 @@ Then you could add the JS for managing window positioning etc, without having to
 
 #### Render to DocumentFragment - Makes markup testing a lot easier with NodeJS.
 ~~LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
-APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.~~ At the moment components cannot be rendered in NodeJS, however the core templating engine works in NodeJS.
+APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.~~
+
+At the moment components cannot be rendered in NodeJS, however the core templating engine works in NodeJS.
 Note: The tests written for the templating engine itself uses this ability, and it has helped a lot in spotting regressions.
 
 #### Event handling
