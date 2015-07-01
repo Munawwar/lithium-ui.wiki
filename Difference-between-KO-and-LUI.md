@@ -11,8 +11,7 @@ Another example is the addition of a special "ref" attribute that can be added t
 Now the parent component instance can access the button instance as `this.myBtn` within it. The parent can use the API of the child component as well.
 
 #### One-way binding
-LUI currently only supports one-way binding. Libraries like ReactJS advocates one-way binding and mentions that it makes code more easier to understand and easier to maintain.
-Two-way binding may be supported in future as a plugin (like how ReactLink does).
+LUI only supports one-way binding. Libraries like ReactJS (from Facebook) advocates one-way binding and mentions that it makes code more easier to understand and easier to maintain.
 
 #### No ko.computed - one less thing to think about
 An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, all the observables called directly or indirectly (like if you use a function that in turn uses observables even deep in the call stack) by a template will be tracked as dependency of the specific bindings.
