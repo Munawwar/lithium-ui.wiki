@@ -1,8 +1,8 @@
 Misc Topics
 -----------
-[Differences between KnockoutJS and Lithium UI](Difference-between-KO-and-LUI).\
+[Differences between KnockoutJS and Lithium UI](Difference-between-KO-and-LUI)
 
-[Performance](Performance).
+[Performance](Performance)
 
 Tutorial
 ------
