@@ -1,5 +1,5 @@
-Test done on an observable array:
-Template:
+### Tests done on an observable array
+Template used:
 ```html
 <!-- ko foreach: list -->
     <span data-bind="text: $data"></span>
