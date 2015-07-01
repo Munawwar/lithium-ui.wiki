@@ -1,6 +1,5 @@
-#### Library vs Framework
-The main difference is that LUI is a framework for the view part of MV* and KO is a library.
-This means that in addition to a templating/binding engine LUI gives a thin base class (or base "view model") to work with. This tighter integration between view model (LUI calls them "components") and template engine gives cleaner code and makes it easier to write your app logic.
+#### Structure
+KnockoutJS view-models could be plain function constructors. Whereas with LUI, in addition to providing a templating/binding engine, LUI gives a thin base class (or base "view model") to work with. There is tighter integration between view model (LUI calls them "components") and template engine which makes you write cleaner code and makes it easier to write your app logic.
 
 One example of tight integration is removing the need to explicitly pass data to the templating engine. An instance of a component will automatically pass itself to the template during render.
 
