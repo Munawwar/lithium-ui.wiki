@@ -1,9 +1,10 @@
 #### Structure
 KnockoutJS view-models could be plain function constructors. Whereas with LUI, in addition to providing a templating/binding engine, LUI gives a thin base class (or base "view model") to work with. There is tighter integration between view model (LUI calls them "components") and template engine which makes you write cleaner code and makes it easier to write your app logic.
+(The idea of providing a minimal base class for components is also seen in ReactJS with their React.createClass).
 
 One example of tight integration is removing the need to explicitly pass data to the templating engine. An instance of a component will automatically pass itself to the template during render.
 
-Another example is the addition of a special "ref" attribute that can be added to component elements in templates.
+Another example is the ability to reference a child component that was created by the templating engine from within the instance of it's parent component (using a special "ref" attribute).
 ```html
 <lui-button ref="myBtn"></lui-button>
 ```
@@ -13,7 +14,7 @@ Now the parent component instance can access the button instance as `this.myBtn`
 LUI only supports one-way binding. Libraries like ReactJS (from Facebook) advocates one-way binding and mentions that it makes code more easier to understand and easier to maintain.
 
 #### No ko.computed - one less thing to think about
-An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, all the observables called directly or indirectly (like if you use a function that in turn uses observables even deep in the call stack) by a template will be tracked as dependency of the specific bindings.
+An LUI binding keeps track of observables without the need for special functions like ko.computed. That is, all the observables called directly or indirectly (like if you use a function that in turn uses observables even deep in the call stack) by a template, will be tracked as dependency of the specific bindings.
 
 Example taken from KO documentation:
 ```javascript
@@ -77,9 +78,9 @@ Think of how advantageous this feature would be when say creating a base class f
 Then you could add the JS for managing window positioning etc, without having to rewrite that for derived classes. Ofcourse alternatively you could have done this with DOM, but is DOM API this expressive in syntax (even with jQuery)?
 
 #### Render to DocumentFragment - Makes markup testing a lot easier with NodeJS.
-LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
-APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.
-Note: The tests written for the library itself uses this ability, and it has helped a lot in spotting regressions already.
+~~LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
+APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.~~ At the moment components cannot be rendered in NodeJS, however the core templating engine works in NodeJS.
+Note: The tests written for the templating engine itself uses this ability, and it has helped a lot in spotting regressions.
 
 #### Event handling
 A template for a button component in KO would look like this:
