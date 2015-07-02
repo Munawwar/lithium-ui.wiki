@@ -56,6 +56,7 @@ React.render(<HelloMessage name="John" />, mountNode);
 
 ### Testing appending single item to large list
 After rendering 5000 items, I further tested to see how fast the libraries are when appending a single item to the list (which is a commonly used operation).
+
 Appending single item to LUI observable took 3ms, with KO 35ms and with React 195ms.
 ```js
 //With LUI and KO
