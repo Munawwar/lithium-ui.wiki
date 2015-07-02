@@ -1,4 +1,11 @@
-### Tests done on an observable array
+### Testing rendering a large list
+TL;DR: Without optimization LUI took 723ms, KO hangs browser and React took 516ms;
+
+With optimization, LUI took 596ms, KO took 1019ms and React same (since not optimization to do on React).
+
+
+Details:
+
 Template used:
 ```html
 <!-- ko foreach: list -->
@@ -24,4 +31,64 @@ for (var i = 0; i < 5000; i++) {
 }
 list(arr);
 console.log(Date.now() - start);
+```
+
+With ReactJS it took only 516ms:
+```
+var start = Date.now();
+    
+var HelloMessage = React.createClass({
+  render: function() {
+    var arr = [];
+    for (var i = 0; i < 5000; i++) {
+        arr.push(<span>{i}</span>);
+    }
+    return <div>{arr}</div>;
+  },
+
+  componentDidMount: function () {
+    console.log(Date.now() - start);
+  }
+});
+
+React.render(<HelloMessage name="John" />, mountNode);
+```
+
+### Testing appending single item to large list
+From the previous examples, I further tested to see how fast the libraries are when appending single item (which is a common operation).
+Appending single item to LUI observable takes 3ms (and with KO 35ms) whereas with React it took 195ms.
+```
+//With LUI and KO
+var start = Date.now();
+list.push(5000);
+console.log(Date.now() - start);
+```
+```
+//ReactJS
+var start;
+var HelloMessage = React.createClass({
+    getInitialState: function() {
+    return {times: 4999};
+  },
+  render: function() {
+    var arr = [];
+    for (var i = 0; i < this.state.times; i++) {
+        arr.push(<span>{i}</span>);
+    }
+    return <div>{arr}</div>;
+  },
+
+  componentDidMount: function () {
+    setTimeout(function () {
+        start = Date.now();
+        this.setState({times: 5000});
+    }.bind(this), 100);
+  },
+  
+  componentDidUpdate: function () {
+    console.log(Date.now() - start);
+  }
+});
+
+React.render(<HelloMessage name="John" />, mountNode);
 ```
