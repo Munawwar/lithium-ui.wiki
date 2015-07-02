@@ -33,7 +33,7 @@ list(arr);
 console.log(Date.now() - start);
 ```
 
-With ReactJS it took only 516ms:
+A similar test with ReactJS took only 516ms:
 ```js
 var start = Date.now();
     
@@ -55,8 +55,8 @@ React.render(<HelloMessage name="John" />, mountNode);
 ```
 
 ### Testing appending single item to large list
-From the previous examples, I further tested to see how fast the libraries are when appending single item (which is a common operation).
-Appending single item to LUI observable takes 3ms (and with KO 35ms) whereas with React it took 195ms.
+After rendering 5000 items, I further tested to see how fast the libraries are when appending a single item to the list (which is a commonly used operation).
+Appending single item to LUI observable took 3ms, with KO 35ms and with React 195ms.
 ```js
 //With LUI and KO
 var start = Date.now();
