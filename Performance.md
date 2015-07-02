@@ -1,5 +1,5 @@
 ### Testing rendering a large list
-TL;DR: Without optimization LUI took 723ms, KO hangs browser and React took 516ms;
+**TL;DR**: Without optimization LUI took 723ms, KO hangs browser and React took 516ms;
 
 With optimization, LUI took 596ms, KO took 1019ms and React same (since not optimization to do on React).
 
