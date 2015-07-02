@@ -1,5 +1,5 @@
 ### Testing rendering a large list
-**TL;DR**: Without optimization LUI took 723ms, KO hangs browser and React took 516ms;
+**TL;DR**: Without optimization LUI took 723ms, KO hangs browser and React took 516ms.
 
 With optimization, LUI took 596ms, KO took 1019ms and React same (since not optimization to do on React).
 
@@ -54,7 +54,7 @@ var HelloMessage = React.createClass({
 React.render(<HelloMessage name="John" />, mountNode);
 ```
 
-### Testing appending single item to large list
+### Testing appending single item to a large list
 After rendering 5000 items, I further tested to see how fast the libraries are when appending a single item to the list (which is a commonly used operation).
 
 Appending single item to LUI observable took 3ms, with KO 35ms and with React 195ms.
