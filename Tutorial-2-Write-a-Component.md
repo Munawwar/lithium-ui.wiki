@@ -21,7 +21,7 @@ define(['lib/lui/core/Box', '../app', 'tpl!./View.html'], function (Lui, app) {
 
 Create app/View.html file and write the view template:
 ```html
-<script type="text/html" data-inner="app.View">
+<script type="text/html" id="app-view-inner">
    <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
    <div class="flex" style="margin-left: 20px;">
       Main content
@@ -30,7 +30,7 @@ Create app/View.html file and write the view template:
    </div>
 </script>
 ```
-data-inner="app.View" indicates that this is the inner HTML of an app.View component. The outer HTML is inherited from Lui.Box (which is just a div with a few attributes).
+id="app-view-inner" indicates that this is the inner HTML of an app.View component. The outer HTML is inherited from Lui.Box (which is just a div with a few attributes).
 
 Modify the &lt;body&gt; of index.html.template file:
 ```html
@@ -57,7 +57,7 @@ Now you application looks exactly like how it was in Tutorial 1, except with cle
 
 Let's add an event handler to that button, by modifying app/View.js and it's template. First modify template:
 ```html
-<script type="text/html" data-inner="app.View">
+<script type="text/html" id="app-view-inner">
 ...
       <lui-button ref="myBtn">Click me</lui-button>
 ...
