@@ -36,14 +36,15 @@ This way of stitching templates helps in inheriting parts of a component's view 
 
 LUI helps in keeping view updated as your data changes using Observables.
 ```js
-    this.groceryList = Lui.ObservableArray(['Apple', 'Orange']);
+    this.groceryList = Li.ObservableArray(['Apple', 'Orange']);
+    // alternatively use Li.Observable(['Apple', 'Orange']). Type detection is done and ObservableArray is returned.
 ```
 
 Now you can use push,pop,splice,shift,unshift,sort,reverse or remove method on the ObservableArray and it will automatically update the view.
 ObservableArray.count() method can be used to get the length of the array.
 
-ObservableArray is used only on arrays. To make a primitive value (like string,number..) observable use Lui.Observable() instead.
+ObservableArray is used only on arrays. To make a primitive value (like string,number..) observable use Li.Observable() instead.
 
-For plain objects, one needs to make each property of the object an Observable. Lui.toObservable(obj) is a function that helps in the conversion.
+For plain objects, one needs to make each property of the object an Observable. Li.toObservable(obj) is a function that helps in the conversion.
 
-Lui.isObservable(o) can be used check whether an object is a LUI observable or not.
+Li.isObservable(o) can be used check whether an object is a LUI observable or not.
