@@ -29,7 +29,7 @@ template binding is little different with LUI. It is used as follows:
 <!-- ko template: somePropertyInComponent --><!-- ko -->
 ```
 KO's template binding constructs the template using 'id' attribute on script tags.
-But LUI's template engine doesn't constructs the template, rather it needs an instance of Lui.Template as a property in the ViewModel (component).
+But LUI's template engine doesn't constructs the template, rather it needs an instance of Li.Template as a property in the ViewModel (component).
 This way of stitching templates helps in inheriting parts of a component's view as well.
 
 ### Observables
