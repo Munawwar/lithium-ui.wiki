@@ -11,8 +11,8 @@ We'll be creating a component that extends Lui.Box and then we'll move the relev
 So create app/View.js with the following code:
 ```js
 //app/View.js
-define(['lib/lui/core/Box', '../app', 'tpl!./View.html'], function (Lui, app) {
-    app.View = Lui.extend('app.View', Lui.Box, {
+define(['lib/lui/core/Box', '../app', 'tpl!./View.html'], function (Li, app) {
+    app.View = Li.extend('app.View', Li.Box, {
         //Here we will later add event handlers
     });
     return app;
@@ -26,11 +26,11 @@ Create app/View.html file and write the view template:
    <div class="flex" style="margin-left: 20px;">
       Main content
       <br/>
-      <lui-button>Click me</lui-button>
+      <li-button>Click me</li-button>
    </div>
 </script>
 ```
-id="app-view-inner" indicates that this is the inner HTML of an app.View component. The outer HTML is inherited from Lui.Box (which is just a div with a few attributes).
+id="app-view-inner" indicates that this is the inner HTML of an app.View component. The outer HTML is inherited from Li.Box (which is just a div with a few attributes).
 
 Modify the &lt;body&gt; of index.html.template file:
 ```html
@@ -46,7 +46,7 @@ require([
     ...
     //Your app files
     'app/View'
-], function ($, _2, _3, _4, Lui, _6, app) {
+], function ($, _2, _3, _4, Li, _6, app) {
     ...
 });
 ```
@@ -59,7 +59,7 @@ Let's add an event handler to that button, by modifying app/View.js and it's tem
 ```html
 <script type="text/html" id="app-view-inner">
 ...
-      <lui-button ref="myBtn">Click me</lui-button>
+      <li-button ref="myBtn">Click me</li-button>
 ...
 </script>
 ```
@@ -67,7 +67,7 @@ We added a "ref" attribute to the button, so that we can use the reference to re
 ```js
 //app.View.js
 ...
-    app.View = Lui.extend('app.View', Lui.Box, {
+    app.View = Li.extend('app.View', Li.Box, {
         constructor: function () {
             this.super(arguments);
             this.on({
