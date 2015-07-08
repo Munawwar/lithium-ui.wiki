@@ -39,7 +39,7 @@ require([
 
     //Your app files
     'app'
-], function($, _2, _3, _4, Lui, _6){
+], function($, _2, _3, _4, Li, _6){
     //Here will be the application boot logic.
 });
 ```
@@ -60,13 +60,13 @@ Then write the body of the index.html.template file.
         <div class="flex" style="margin-left: 20px;">
             Main content
             <br/>
-            <lui-button>Click me</lui-button>
+            <li-button>Click me</li-button>
         </div>
     </div>
 </body>
 ```
 
-Note that <lui-button> is a LUI Component. It will be constructed and instantiated by the template engine.
+Note that <li-button> is a Lithium UI Component. It will be constructed and instantiated by the template engine.
 
 Finally add the following to the callback function of require() in boot.js:
 ```js
@@ -77,8 +77,8 @@ require([
         var df = document.createDocumentFragment();
         df.appendChild(document.body.firstElementChild);
 
-        var template = new Lui.Template(df),
-            view = new Lui.Template.View(template, {});
+        var template = new Li.Template(df),
+            view = new Li.Template.View(template, {});
         document.body.appendChild(view.render());
     });
 });
@@ -86,8 +86,8 @@ require([
 
 Explanation of what we did there in the application boot code:
 
-1. Moved the template into a DocumentFragment and created an instance of Lui.Template.
-2. Used template to create an instance of Lui.Template.View. (Template and View are separated so that multiple views can be created from a single template...more details on that in future tutorials).
+1. Moved the template into a DocumentFragment and created an instance of Li.Template.
+2. Used template to create an instance of Li.Template.View. (Template and View are separated so that multiple views can be created from a single template...more details on that in future tutorials).
 3. Rendered the view instance to document.
 
 Now, it's time to build the index.html file and to view it on a browser:
