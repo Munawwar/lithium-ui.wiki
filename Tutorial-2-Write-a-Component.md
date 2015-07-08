@@ -6,7 +6,7 @@ Also I didn't show you how to nicely add an event handler to that button. So the
 
 ### Let's begin
 
-We'll be creating a component that extends Lui.Box and then we'll move the relevant HTML from index.html.template to the view of that component. Consequently the component becomes independent and reusable.
+We'll be creating a component that extends Li.Box and then we'll move the relevant HTML from index.html.template to the view of that component. Consequently the component becomes independent and reusable.
 
 So create app/View.js with the following code:
 ```js
