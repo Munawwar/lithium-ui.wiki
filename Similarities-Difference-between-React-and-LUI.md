@@ -8,7 +8,7 @@ Similarities:
 
 2. One-way binding: React and LUI thinks that one-way binding is easier to debug and understand compared to two-way binding.
 
-3. Component and view are by definition tied together. The difference is React went all out and made JS and virtual DOM their only render language. LUI took the approach of giving templates access to all the component's properties and methods (so no need to spend unnecessary effort thinking of what properties to pass to template etc) and used KnockoutJS-ish templating syntax.
+3. Component and view are by definition tied together. The difference is React went all out and made JS and virtual DOM their only render language. LUI took the approach of giving templates access to all the properties and methods of the component (so no need to spend unnecessary effort thinking of what properties to pass to template etc) and used KnockoutJS-ish templating syntax.
 
 Difference:
 1. Observable vs Virtual DOM diff: LUI asks to convert changing data into Observables. Whereas React re-renders the view constantly, diffing the virtual DOM and applying the changes (if view has changed).
