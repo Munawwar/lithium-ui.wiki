@@ -36,7 +36,7 @@ Any component inheriting Lui.Component don't need to rewrite the wrapper div tha
     <label>Note the id attribute convention.</label>
 </script>
 ```
-Lui.Component by default has code that would search for the inner template (by searching for script tag with id = "<derived class name>-inner") and the template engine would place the inner template at the innerTpl template binding to create the final template.
+Lui.Component by default has code that would search for the inner template (by searching for script tag with id = "&lt;derived class name&gt;-inner") and the template engine would place the inner template at the innerTpl template binding to create the final template.
 
 Think of how advantageous this feature would be when say creating a base class for a "window" component.
 ```html
