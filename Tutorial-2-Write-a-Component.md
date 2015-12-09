@@ -75,42 +75,16 @@ We added a "ref" attribute to the button, so that we can use the reference to re
                     click: function () {
                         console.log('Hey! Stop clicking me');
                     }
-                },
-                scope: this
+                }
             });
         }
     });
 ...
 ```
-If you've seen ExtJS 3 in the past then you'd see some similarities between the API. The event registration with Lithium UI is like a superset of Ext's API.
-
 There are 2 types of events one can listen to:
 
-1. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
-   ```js
-   this.on({
-       $afterrender: function () {
-           console.log('afterrender event fired');
-       },
-       scope: this
-   });
-   ```
-   In the above example the component is listening to it's own `afterrender` event. A component can also listen to a child component's Pubsub events. Taking the button example:
-   ```js
-   this.on({
-       myBtn: {
-           $afterrender: function () {
-               console.log('afterrender event fired');
-           }
-       },
-       scope: this
-   });
-   ```
-
-2. DOM events: This can be done in two ways:
-
-    i. Referencing a property of the component. Example of this was shown earlier when we used "myBtn".
-       Combining the previous two examples, we'd get the following:
+1. DOM events: Referencing a property of the component that points to a DOM element is allowed as well. Example of this was shown earlier when we used "myBtn".
+    Combining the previous two examples, we'd get the following:
     ```js
     this.on({
         $afterrender: function () {
@@ -123,22 +97,26 @@ There are 2 types of events one can listen to:
             click: function () {
                 console.log('Hey! Stop clicking me');
             }
-        },
-        scope: this
+        }
     });
     ```
     
-    ii. CSS selector. Eg:
-    ```js
-    this.on({
-        '(button[ref="myBtn"])': {
-            click: function () {
-                console.log('Hey! Stop clicking me');
-            }
-        },
-        scope: this
-    });
-    ```
-    Note that the CSS selector is in parentheses (this is needed for the library to differentiate between a reference and a CSS selector).
-
+2. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
+   ```js
+   this.on({
+       $afterrender: function () {
+           console.log('afterrender event fired');
+       }
+   });
+   ```
+   In the above example the component is listening to it's own `afterrender` event. A component can also listen to a child component's Pubsub events. Taking the button example:
+   ```js
+   this.on({
+       myBtn: {
+           $afterrender: function () {
+               console.log('afterrender event fired');
+           }
+       }
+   });
+   ```
 That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and about keeping view updated using Observables.
