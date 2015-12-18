@@ -6,6 +6,8 @@ Misc Topics
 
 [Performance compared](Performance-comparison) with KO and ReactJS.
 
+[Future plan](future)
+
 Tutorial
 ------
 1. [Hello world](Tutorial-1-Hello-World)
