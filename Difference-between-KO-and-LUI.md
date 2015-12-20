@@ -15,7 +15,7 @@ Now the parent component instance can access the button instance as `this.myBtn`
 One-way binding puts **you** in control of event handling and thus makes code easier to understand and easier to maintain. Libraries like ReactJS (from Facebook) advocates one-way binding.
 
 #### New template binding and template inheritance
-With KO, template binding takes an id to a script tag that would contain the template markup. With LUI, the same is the default behavior of Lui.Component and the template binding instead takes an instance of Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template.
+With KO, template binding takes an id to a script tag that would contain the template markup. With LUI, the same is the default behavior of Lui.Component but the template binding instead takes an instance of Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template.
 
 This gives ability to write an "abstract template" or an "abstract component", which can be used by a derived component to inherit the base component's template (i.e parts of the template must be defined or overridden by a derived component). For example, have a look at the template for Lui.Component:
 ```html
