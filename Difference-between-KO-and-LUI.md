@@ -1,3 +1,5 @@
+LUI is more like a library built on top of KO. However KO itself couldn't be integrated into the library since a component cannot know when it has been rendered (Have a look at [this KO isssue](https://github.com/knockout/knockout/issues/1533)).
+
 #### OOP and Conventions
 KnockoutJS doesn't enforce standard conventions to write view-models or components (for example like React JS's React.createClass). Having a convention is important to manage larger projects.
 
@@ -52,7 +54,6 @@ EDIT: Things have changed since I wrote this. It is possible now to write node u
 #### Event handling
 LUI supports multiple events handlers on an element. One would add event listeners as an anonymous function from JS with `component.on(..)` method.
 
-#### More control over component render
-With LUI, one can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
+#### Component after-render event
+I previously mentioned about KO's lack of afterRender event for component. With LUI, one can control what happens before the render and/or after render, by simply overriding the `render` and `postRender` method of Lui.Component.
 Or alternatively listen to the 'afterrender' event triggered by the component instance - `componentInstance.on({$afterRender': function () { /*code goes here*/ });`
-(KO still [doesn't give an afterRender event for it's components](https://github.com/knockout/knockout/issues/1475)).
