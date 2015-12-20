@@ -1,5 +1,5 @@
-#### Convention
-KnockoutJS didn't came up with standard convention to write view-models or components (for example like React JS's React.createClass). Having a convention is important to manage larger projects.
+#### OOP and Conventions
+KnockoutJS doesn't enforce standard conventions to write view-models or components (for example like React JS's React.createClass). Having a convention is important to manage larger projects.
 
 LUI, in addition to providing a templating/binding engine, also gives a thin base class (or base "view model") to work with. There is tighter integration between view model (LUI calls them "components") and template engine which makes it easier and cleaner to write UI so you can concentrate on your app logic.
 
@@ -12,19 +12,14 @@ Another example is the ability to reference a child component that was created b
 Now the parent component instance can access the button instance as `this.myBtn` within it. The parent can use the API of the child component now if needed.
 
 #### One-way binding
-One-way binding puts **you** in control of event handling and updating. Libraries like ReactJS (from Facebook) advocates one-way binding and mentions that it makes code more easier to understand and easier to maintain.
+One-way binding puts **you** in control of event handling and thus makes code easier to understand and easier to maintain. Libraries like ReactJS (from Facebook) advocates one-way binding.
 
-#### New template binding (template inheritance and nodejs testability)
-With KO, a template binding finds the template using an id to it's script tag. With LUI, the same is the default behavior but can be overridden. The template binding takes an instance of a Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template. This gives two advantages
+#### New template binding and template inheritance
+With KO, template binding takes an id to a script tag that would contain the template markup. With LUI, the same is the default behavior of Lui.Component and the template binding instead takes an instance of Lui.Template. The core templating engine doesn't fetch the template on it's own, rather the component is responsible for fetching the template.
 
-1. Flexibility: The web app can decide how to load templates. By default, it fetches script tags that have id as &lt;component type&gt;-outer and &lt;component type&gt;-inner. This can be overridden and can be useful for unit testing through node.js.
-2. Inheriting parts of a template: This can be used by components to inherit the base component's template.
-When used wisely, one can write an "abstract component". i.e parts of the template must be defined or overridden by a derived component.
-
-This can be utilized by a derived component to reuse parts of the base component's template.
-For example, the following is the template for Lui.Component:
+This gives ability to write an "abstract template" or an "abstract component", which can be used by a derived component to inherit the base component's template (i.e parts of the template must be defined or overridden by a derived component). For example, have a look at the template for Lui.Component:
 ```html
-<script type="text/html" data-outer="Lui.Component">
+<script type="text/html" id="lui-component-outer">
     <div data-bind="attr: {id: id, data-type: type, class: getCssClass(), style: style}">
         <!-- ko template: innerTpl --><!-- /ko -->
     </div>
@@ -49,12 +44,10 @@ Think of how advantageous this feature would be when say creating a base class f
 ```
 Then you could add the JS for managing window positioning etc, without having to rewrite the wrapper for each derived classes or each instance. Ofcourse alternatively you could have done this with DOM, but this is more expressive and simpler.
 
-#### Render to DocumentFragment - Makes markup testing a lot easier with NodeJS.
-~~LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific
-APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using jsdom and nodejs. This can help in writing unit tests to test markup of components, without having to use full render engines like PhantomJS.~~
+#### NodeJS testing.
+LUI component architecture is designed in a way that makes it possible to render components into DocumentFragments. As long as a component developer doesn't use browser render engine specific APIs like CSSOM, element.clientHeight, element.offsetTop etc, component can be rendered into a DOM structure using node-amd, jquery-node and jsdom. This can help in writing unit tests to test markup of components, without having to use full rendering engines like PhantomJS.
 
-At the moment components cannot be rendered in NodeJS, however the core templating engine works in NodeJS.
-Note: The tests written for the templating engine itself uses this ability, and it has helped a lot in spotting regressions.
+EDIT: Things have changed since I wrote this. It is possible now to write node unit tests with KO without PhantomJS now.
 
 #### Event handling
 LUI supports multiple events handlers on an element. One would add event listeners as an anonymous function from JS with `component.on(..)` method.
