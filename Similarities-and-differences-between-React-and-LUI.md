@@ -12,4 +12,6 @@ Similarities:
 
 Differences:
 
-1. Observable vs Virtual DOM diff: LUI asks to convert changing data into Observables. Whereas React re-renders the view constantly, diffing the virtual DOM and applying the changes (if view has changed).
+1. Observable vs Virtual DOM diff: LUI asks to convert changing data into Observables. Whereas React re-renders the view constantly & asynchronously, diffing the virtual DOM and applying the changes (if view has changed).
+
+Ultimately use what works for you. LUI, KO and React works well. If you use one you don't need to add the other to the same project.
