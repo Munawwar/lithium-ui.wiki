@@ -1,4 +1,4 @@
-LUI is more like a library built on top of KO. However KO itself couldn't be integrated into the library since a component cannot know when it has been rendered (Have a look at [this KO isssue](https://github.com/knockout/knockout/issues/1533)).
+LUI is more like a library built on top of KO. However KO itself couldn't be integrated into the library since a component cannot know when it has been rendered (Have a look at [this KO issue](https://github.com/knockout/knockout/issues/1533)).
 
 #### OOP and Conventions
 KnockoutJS doesn't enforce standard conventions to write view-models or components (for example like React JS's React.createClass). Having a convention is important to manage larger projects.
