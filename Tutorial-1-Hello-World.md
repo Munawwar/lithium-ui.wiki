@@ -2,7 +2,7 @@ Here you will learn how to begin writing an App with Lithium UI. It will also co
 
 ### Dependencies
 
-LUI depends on jQuery and [Lithium](https://github.com/Munawwar/Lithium).
+LUI depends on jQuery.
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [requirejs-tpl](https://github.com/One-com/requirejs-tpl) for dependency management.
 
@@ -14,32 +14,24 @@ Create an index.html.template file. Create a boot.js file and add it as data-mai
 requirejs.config({
     baseUrl: '',
     paths: {
-        jquery: 'lib/jquery'
-    },
-    map: {
-        '*': {
-            'css': 'lib/require-css/css',
-            'tpl': 'lib/requirejs-tpl/lib/tpl'
-        }
+        jquery: 'lib/jquery',
+        'css': 'lib/require-css/css',
+        'tpl': 'lib/requirejs-tpl/lib/tpl'
     }
 });
 
 require([
+    //Your app files
+    'app',
+    
     //Core libraries
     'jquery',
 
-    //Bootstrap CSS - optional
-    'css!lib/bootstrap.css',
-    'css!lib/bootstrap-theme.css',
-
     //Lui files used by this example.
-    'css!lib/lui/core/layout/flex.css', //CSS3 Flexbox helper. Useful for layout
     'lib/lui/core/Box',
     'lib/lui/ui/Button',
-
-    //Your app files
-    'app'
-], function($, _2, _3, _4, Li, _6){
+    'css!lib/lui/core/layout/flex.css', //CSS3 Flexbox helper. Useful for layout
+], function(app, $, Li){
     //Here will be the application boot logic.
 });
 ```
@@ -72,7 +64,7 @@ Finally add the following to the callback function of require() in boot.js:
 ```js
 require([
 ...
-], function($, _2, _3, Lui, _5, _6, app) {
+], function(app, $, Li) {
     $(document).ready(function () {
         var df = document.createDocumentFragment();
         df.appendChild(document.body.firstElementChild);
