@@ -46,7 +46,7 @@ require([
     ...
     //Your app files
     'app/View'
-], function ($, _2, _3, _4, Li, _6, app) {
+], function (app, $, Li) {
     ...
 });
 ```
@@ -84,23 +84,7 @@ We added a "ref" attribute to the button, so that we can use the reference to re
 There are 2 types of events one can listen to:
 
 1. DOM events: Referencing a property of the component that points to a DOM element is allowed as well. Example of this was shown earlier when we used "myBtn".
-    Combining the previous two examples, we'd get the following:
-    ```js
-    this.on({
-        $afterrender: function () {
-            console.log('afterrender event fired');
-        },
-        myBtn: {
-            $afterrender: function () {
-                console.log('afterrender event fired');
-            },
-            click: function () {
-                console.log('Hey! Stop clicking me');
-            }
-        }
-    });
-    ```
-    
+        
 2. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
    ```js
    this.on({
@@ -119,4 +103,20 @@ There are 2 types of events one can listen to:
        }
    });
    ```
+   Combining the previous examples together, we'd get the following:
+    ```js
+    this.on({
+        $afterrender: function () {
+            console.log('afterrender event fired');
+        },
+        myBtn: {
+            $afterrender: function () {
+                console.log('afterrender event fired');
+            },
+            click: function () {
+                console.log('Hey! Stop clicking me');
+            }
+        }
+    });
+    ```
 That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and about keeping view updated using Observables.
