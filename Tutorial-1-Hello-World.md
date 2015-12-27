@@ -58,7 +58,7 @@ Then write the body of the index.html.template file.
 </body>
 ```
 
-Note that <li-button> is a Lithium UI Component. It will be constructed and instantiated by the template engine.
+Note that `<li-button>` is a Lithium UI Component. It will be constructed and instantiated by the template engine.
 
 Finally add the following to the callback function of require() in boot.js:
 ```js
