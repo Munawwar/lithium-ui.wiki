@@ -6,6 +6,8 @@ LUI depends on jQuery.
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [requirejs-tpl](https://github.com/One-com/requirejs-tpl) for dependency management.
 
+For layout I use CSS3 flexbox helper classes from [flex-helper](https://github.com/Munawwar/flex-helper);
+
 ### Let's begin!
 
 Create an index.html.template file. Create a boot.js file and add it as data-main attribute of require.js script tag:
