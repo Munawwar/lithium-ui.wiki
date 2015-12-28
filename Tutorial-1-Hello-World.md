@@ -6,7 +6,7 @@ LUI depends on jQuery.
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [requirejs-tpl](https://github.com/One-com/requirejs-tpl) for dependency management.
 
-For layout I use CSS3 flexbox helper classes from [flex-helper](https://github.com/Munawwar/flex-helper);
+For layout I use CSS3 flexbox helper classes here from [flex-helper](https://github.com/Munawwar/flex-helper);
 
 ### Let's begin!
 
