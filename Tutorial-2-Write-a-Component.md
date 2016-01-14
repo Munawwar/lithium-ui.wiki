@@ -83,7 +83,7 @@ We added a "ref" attribute to the button, so that we can use the reference to re
 ```
 There are 2 types of events one can listen to:
 
-1. DOM events: Referencing a property of the component that points to a DOM element is allowed as well. Example of this was shown earlier when we used "myBtn".
+1. DOM events: One can reference a property of the component that points to a Li.Component or DOM element. Example of this was shown earlier when we used "myBtn".
         
 2. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
    ```js
@@ -119,4 +119,4 @@ There are 2 types of events one can listen to:
         }
     });
     ```
-That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and about keeping view updated using Observables.
+That's all for this tutorial. [Next tutorial](Tutorial-3-Data-Binding) we'll learn about the templating system that LUI provides and on how to keep view updated when state/data changes.
