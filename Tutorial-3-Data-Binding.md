@@ -34,14 +34,14 @@ This way of stitching templates helps in inheriting parts of a component's view 
 
 ### Observables
 
-LUI helps in keeping view updated as your data changes using Observables.
+LUI helps in keeping view updated as your data changes using Observables. Modify the same line to:
 ```js
     this.groceryList = Li.ObservableArray(['Apple', 'Orange']);
     /* alternatively use Li.Observable(['Apple', 'Orange']).
        Type detection is done and ObservableArray is returned. */
 ```
 
-Now you can use push,pop,splice,shift,unshift,sort,reverse or remove method on the ObservableArray and it will automatically update the view.
+Now you can use push,pop,splice,shift,unshift,sort,reverse or remove method on the ObservableArray and the observable will automatically update the view.
 ObservableArray.count() method can be used to get the length of the array.
 
 ObservableArray is used only on arrays. To make a primitive value (like string,number..) observable use Li.Observable() instead.
