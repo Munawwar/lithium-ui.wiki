@@ -1,5 +1,6 @@
 ### Rendering a large list
-**TL;DR**: Without optimization LUI took 723ms to render 5000 spans. KO hangs browser and React took 516ms. With optimization, LUI took 596ms, KO took 1019ms and React same (since no optimization to do on React).
+**TL;DR**: Without optimization LUI took 723ms to render 5000 spans. KO hangs browser and React took 516ms.
+**With optimization**, LUI took 596ms, KO took 1019ms and React same (since no optimization to do on React).
 
 Details:
 
