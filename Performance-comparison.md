@@ -1,6 +1,6 @@
 ### Rendering a large list
-**TL;DR**: Without optimization LUI took 723ms to render 5000 spans. KO hangs browser and React took 516ms.
-**With optimization**, LUI took 596ms, KO took 1019ms and React same (since no optimization to do on React).
+**TL;DR**: Without optimization LUI took 480ms to render 5000 spans. KO took 1535ms and React took 187ms.
+**With optimization**, LUI took 309ms, KO took 119ms and React same (since no optimization to do on React).
 
 Details:
 
@@ -10,7 +10,7 @@ Template used:
     <span data-bind="text: $data"></span>
 <!-- /ko -->
 ```
-Adding 5000 items naively into the observable array took 723ms.
+Adding 5000 items naively into the observable array took 480ms.
 ```js
 var start = Date.now();
 for (var i = 0; i < 5000; i++) {
@@ -18,9 +18,9 @@ for (var i = 0; i < 5000; i++) {
 }
 console.log(Date.now() - start);
 ```
-Note that each insert is updating the document. This test on KnockoutJS would show the "Script running for too long" popup on the browser (Tested on July 2015).
+Note that each insert is updating the document. KO took 1535ms.
 
-However refactoring to add items to a plain array first, and then updating the list takes 596ms (which is slightly faster than the previous code). With KO this took 1013ms.
+However refactoring to add items to a plain array first, and then updating the list takes 309ms (which is slightly faster than the previous code). With KO this took 119ms.
 ```js
 var start = Date.now(),
     arr = [];
@@ -31,7 +31,7 @@ list(arr);
 console.log(Date.now() - start);
 ```
 
-A similar test with ReactJS took only 516ms:
+A similar test with ReactJS took only 187ms:
 ```js
 var start = Date.now();
     
@@ -55,7 +55,7 @@ React.render(<HelloMessage name="John" />, mountNode);
 ### Appending single item to a large list
 After rendering 5000 items, I further tested to see how fast the libraries are when appending a single item to the list (which is a commonly used operation).
 
-Appending single item to LUI observable took 3ms, with KO 35ms and with React 195ms.
+Appending single item to LUI observable took 1ms, with KO 2ms and with React 87ms.
 ```js
 //With LUI and KO
 var start = Date.now();
