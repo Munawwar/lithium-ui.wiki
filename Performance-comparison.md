@@ -95,7 +95,8 @@ React.render(<HelloMessage name="John" />, mountNode);
 ### My insight
 
 Test 1: Rendering 5000 divs may not be a common scenario. If at all one hits the scenario, recent KO version (v3.3+) would win in performance.
-[However a real-world React app may have 1000s of vdoms which React may have to recompute..which can slow it down. Check - https://aerotwist.com/blog/react-plus-performance-equals-what/. One would have to use shouldComponentUpdate() to improve the performance in that case.]
+
+(However a real-world React app may have 1000s of vdoms which React may have to recompute..which can slow it down. Check - https://aerotwist.com/blog/react-plus-performance-equals-what/. One would have to use shouldComponentUpdate() to improve the performance in that case.)
 
 Test 2: LUI and KO performed great here.
 
