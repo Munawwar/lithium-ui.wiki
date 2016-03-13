@@ -18,7 +18,7 @@ for (var i = 0; i < 5000; i++) {
 }
 console.log(Date.now() - start);
 ```
-Note that each insert is updating the document. KO took 1535ms.
+Note that each insert is updating the document. KO took 1535ms. Older versions of KO (v3.2) would take forever (till the browser prompts to stop executing the script).
 
 However refactoring to add items to a plain array first, and then updating the list takes 309ms (which is slightly faster than the previous code). With KO this took 119ms.
 ```js
@@ -91,3 +91,7 @@ var HelloMessage = React.createClass({
 
 React.render(<HelloMessage name="John" />, mountNode);
 ```
+
+My insight
+==========
+I consider the performance of small updates that are done commonly while the application is being used more important that the performance of the first render. Also 5000 divs being rendered in one go may not be a realistic scenario or at least not common. Hence performance-wise LUI and recent version of KO (v3.3) is great. Also note the tests are done on desktop (On mobile, all of them would be slower of course).
