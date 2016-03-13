@@ -94,7 +94,7 @@ React.render(<HelloMessage name="John" />, mountNode);
 
 ### My insight
 
-Rendering 5000 divs may not be a common scenario. However a real-world React app may have 1000s of vdoms which React may have to recompute, which can slow it down (Check - https://aerotwist.com/blog/react-plus-performance-equals-what/). One would have to use shouldComponentUpdate() to improve the performance in that case.
+Test 1: Rendering 5000 divs may not be a common scenario. However a real-world React app may have 1000s of vdoms which React may have to recompute, which can slow it down (Check - https://aerotwist.com/blog/react-plus-performance-equals-what/). One would have to use shouldComponentUpdate() to improve the performance in that case.
 
-I consider the performance of small updates that are done commonly (while the application is being used) as more important than the performance of the first render. Hence LUI and recent version of KO (v3.3) is better there and shows consistent performance irrespective of list size.
+Test 2: I consider the performance of small updates that are done commonly (while the application is being used) as more important than the performance of the first render. Hence LUI and recent version of KO (v3.3) is better here and shows consistent performance irrespective of list size.
 [Also note the tests are done on desktop. On mobile, all of them would be slower of course.]
