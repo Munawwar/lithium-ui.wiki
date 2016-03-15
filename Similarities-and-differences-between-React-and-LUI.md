@@ -4,7 +4,7 @@ Similarities:
 
 1. Both React and Lithium UI realized the need for wrapping up your view into components and providing a base component API. Components splits view and view logic into smaller manageable units. As for component API, it is minimal, but it is necessary to agree on a common interface rather than each developer reinventing the wheel. 
 
-   You will also see some similarities in the API of LUI component and React component: such as LUI set method <-> React setState method, LUI afterRender <-> React componentDidMount, LUI render <-> React render.
+   You will also see some similarities in the API of LUI component and React component: such as LUI set method <-> React setState method, LUI postRender <-> React componentDidMount, LUI render <-> React render.
 
 2. One-way binding: React and LUI thinks that one-way binding is easier to debug and understand compared to two-way binding.
 
