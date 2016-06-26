@@ -71,9 +71,8 @@ require([
         var df = document.createDocumentFragment();
         df.appendChild(document.body.firstElementChild);
 
-        var template = new Li.Template(df),
-            view = new Li.Template.View(template, {});
-        document.body.appendChild(view.toDocumentFragment());
+        var template = new Li.Template(df);
+        document.body.appendChild(template.toDocumentFragment({}));
     });
 });
 ```
@@ -81,10 +80,7 @@ require([
 Explanation of what we did there in the application boot code:
 
 1. Moved the template into a DocumentFragment and created an instance of Li.Template.
-2. Used template to create an instance of Li.Template.View. (Template and View are separated so that multiple views can be created from a single template...more details on that in future tutorials).
-3. Rendered the view instance to document.
-
-If you are wondering why the boot logic is so ugly, then wait till we clean it up in the next tutorial.
+2. Rendered the view instance to document.
 
 Now, it's time to build the index.html file and to view it on a browser:
 ```
