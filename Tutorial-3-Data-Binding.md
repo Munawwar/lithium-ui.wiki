@@ -24,6 +24,8 @@ Refresh the browser and you'd see the new view.
 LUI templates supports KnockoutJS 3.2's text,attr,if,ifnot,foreach,html,css,style and with bindings on HTML elements and
 containerless text,if,ifnot,foreach and with bindings. Also supports all the binding contexts as KO 3.2.
 
+Read [Htmlizer documentation](https://github.com/Munawwar/htmlizer/tree/v1) or [KnockoutJS documentation](http://knockoutjs.com/documentation/introduction.html) for more information on the bindings.
+
 template binding is little different with LUI. It is used as follows:
 ```html
 <!-- ko template: somePropertyInComponent --><!-- ko -->
