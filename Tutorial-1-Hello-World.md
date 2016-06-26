@@ -80,7 +80,7 @@ require([
 Explanation of what we did there in the application boot code:
 
 1. Moved the template into a DocumentFragment and created an instance of Li.Template.
-2. Rendered the view instance to document.
+2. Rendered the template to document (passed an empty data object).
 
 Now, it's time to build the index.html file and to view it on a browser:
 ```
