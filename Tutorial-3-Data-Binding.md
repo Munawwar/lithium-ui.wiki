@@ -56,4 +56,4 @@ Tutorials are done.
 
 ### Where to go from here?
 
-Check some pre-written components at [master/components](https://github.com/Munawwar/lithium-ui/tree/master/components).
+Check some pre-written components at [tree/master/components](https://github.com/Munawwar/lithium-ui/tree/master/components).
