@@ -1,4 +1,4 @@
-## Classes
+# Classes
 
 LUI isn't using ES6 classes yet. It instead has an ES5 classes implementation:
 ```js
@@ -16,16 +16,17 @@ var instance = new Class({});
 ```
 Yes, `this.super()` works like the ES6 `super()` keyword, except that an array of (or array-like) arguments should be passed rather than individual arguments. 99% of the time I just pass `arguments` to it.
 
-## Other commonly used APIs
+# Other commonly used APIs
 
-#### `Li.slice(arrayLike[, start, end])`
+### `Li.slice(arrayLike[, start, end])`
 Used to slice array-like structures. Works pretty much like `Array.prototype.slice()`.
 
 Example: `Li.slice(arguments, 1)` gives all arguments excluding the first one.
 
 
 
-#### `Li.on(element, eventName, handler[, context])` and `Li.off(element, eventName, handler[, context])`
+### `Li.on(element, eventName, handler[, context])`
+### `Li.off(element, eventName, handler[, context])`
 Adds or removes an event listener and also manages context binding.
 
 The reason for existence for this function is that after listening for an event using a function with bounded context (i.e. `func.bind(this)`), one cannot simply remove the event listener by doing a `element.removeEventListener('eventname', func.bind(this))`. Surprised? `bind()` always creates a new function. So to workaround that, one has to keep a reference to the created bounded function...which gets ugly when you have many event listeners. With `Li.on()` and `Li.off()`, you can safely remove an event listener by passing the context as well.
@@ -42,7 +43,7 @@ Li.on(button, 'click', handler, context);
 Li.off(button, 'click', handler, context); //This will work as expected. No more click events.
 ```
 
-#### `Li.forEach(object, callback(value, key))`
+### `Li.forEach(object, callback(value, key))`
 Used to iterate through objects. Callback gets value and key as arguments. If object is an array, then array.forEach is used internally.
 
 Examples:
@@ -68,6 +69,6 @@ Arguments: 1, b
 */
 ```
 
-#### Polyfills
+### Polyfills
 
-Check [core/base/polyfills.js](https://github.com/Munawwar/lithium-ui/blob/master/core/base/polyfills.js) for all the polyfills used.
+Some JS and DOM standard APIs are polyfilled. Check [core/base/polyfills.js](https://github.com/Munawwar/lithium-ui/blob/master/core/base/polyfills.js) for all the polyfills defined.
