@@ -29,7 +29,7 @@ Example: `Li.slice(arguments, 1)` gives all arguments excluding the first one.
 ### `Li.off(element, eventName, handler[, context])`
 Adds or removes an event listener and also manages context binding.
 
-The reason for existence for this function is that after listening for an event using a function with bounded context (i.e. `func.bind(this)`), one cannot simply remove the event listener by doing a `element.removeEventListener('eventname', func.bind(this))`. Surprised? `bind()` always creates a new function. So to workaround that, one has to keep a reference to the created bounded function...which gets ugly when you have many event listeners. With `Li.on()` and `Li.off()`, you can safely remove an event listener by passing the context as well.
+The reason for the existence of this function is that, when listening for an event using a function with bounded context (i.e. `func.bind(this)`), one cannot simply remove the event listener by doing a `element.removeEventListener('eventname', func.bind(this))`. Surprised? `bind()` always creates a new function. So to workaround that, one has to keep a reference to the created bounded function...which gets ugly when you have many event listeners. With `Li.on()` and `Li.off()`, you can safely remove an event listener by passing the context as well.
 
 
 ```js
