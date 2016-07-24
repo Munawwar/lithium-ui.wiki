@@ -2,11 +2,17 @@
 
 LUI isn't using ES6 classes yet. It instead has an ES5 classes implementation:
 ```js
-var Class = Li.extend(Object, {
+var BaseClass = Li.extend(Object, {
+    constructor: function (config) {
+        Object.assign(this, config);
+    }
+});
+var Class = Li.extend(BaseClass, {
     constructor: function (config) {
         return this.super(arguments);
     }
 });
+var instance = new Class({});
 ```
 Yes, `this.super()` works like the ES6 `super()` keyword, except that an array of (or array-like) arguments should be passed rather than individual arguments. 99% of the time I just pass `arguments` to it.
 
@@ -61,3 +67,7 @@ Arguments: 0, a
 Arguments: 1, b
 */
 ```
+
+#### Polyfills
+
+Check [core/base/polyfills.js](https://github.com/Munawwar/lithium-ui/blob/master/core/base/polyfills.js) for all the polyfills used.
