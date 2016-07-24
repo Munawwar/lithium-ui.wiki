@@ -24,7 +24,7 @@ Refresh the browser and you'd see the new view.
 LUI templates supports KnockoutJS 3.2's text,attr,if,ifnot,foreach,html,css,style and with bindings on HTML elements and
 containerless text,if,ifnot,foreach and with bindings. Also supports all the binding contexts as KO 3.2.
 
-Read [Htmlizer documentation](https://github.com/Munawwar/htmlizer/tree/v1) or [KnockoutJS documentation](http://knockoutjs.com/documentation/introduction.html) for more information on the bindings.
+Read [Htmlizer documentation](https://github.com/Munawwar/htmlizer/tree/v1) or [KnockoutJS documentation](http://knockoutjs.com/documentation/introduction.html) for more details on the above mentioned bindings.
 
 template binding is little different with LUI. It is used as follows:
 ```html
@@ -51,3 +51,9 @@ ObservableArray is used only on arrays. To make a primitive value (like string,n
 For plain objects, one needs to make each property of the object an Observable. Li.toObservable(obj) is a function that helps in the conversion.
 
 Li.isObservable(o) can be used check whether an object is a LUI observable or not.
+
+Tutorials are done.
+
+### Where to go from here?
+
+Check some pre-written components at [master/components](https://github.com/Munawwar/lithium-ui/tree/master/components).
