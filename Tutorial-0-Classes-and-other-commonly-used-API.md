@@ -14,7 +14,7 @@ var Class = Li.extend(BaseClass, {
 });
 var instance = new Class({});
 ```
-Yes, `this.super()` works like the ES6 `super()` keyword, except that an array of (or array-like) arguments should be passed rather than individual arguments. 99% of the time I just pass `arguments` to it.
+Yes, `this.super()` works like the ES6 `super()` keyword, except that an array of arguments (or array-like) should be passed rather than individual arguments. 99% of the time I just pass `arguments` to it.
 
 # Other commonly used APIs
 
