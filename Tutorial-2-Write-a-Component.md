@@ -1,17 +1,17 @@
-In the previous tutorial, you wrote your application view in the index.html.template file.
+In the previous tutorial, you wrote your application view in the index.html file.
 
-However you will quickly realize that your index.html.template file will get unmanageable as you add in more and more HTML.
+However you will quickly realize that your index.html file will get unmanageable as you add in more and more HTML.
 
 Also I didn't show you how to nicely add an event handler to that button. So these are the topics that I'll cover in this tutorial.
 
 ### Let's begin
 
-We'll be creating a component that extends Li.Box and then we'll move the relevant HTML from index.html.template to the view of that component. Consequently the component becomes independent and reusable.
+We'll be creating a component that extends Li.Box and then we'll move the relevant HTML from index.html to the view of that component. Consequently the component becomes independent and reusable.
 
 So create app/View.js with the following code:
 ```js
 //app/View.js
-define(['lib/lui/core/Box', '../app', 'tpl!./View.html'], function (Li, app) {
+define(['lib/lui/core/Box.js', '../app', './View.ko!tpl'], function (Li, app) {
     app.View = Li.extend('app.View', Li.Box, {
         //Here we will later add event handlers
     });
@@ -19,7 +19,7 @@ define(['lib/lui/core/Box', '../app', 'tpl!./View.html'], function (Li, app) {
 });
 ```
 
-Create app/View.html file and write the view template:
+Create app/View.ko file and write the view template:
 ```html
 <script type="text/html" id="app-view-inner">
    <div style="width: 80px; text-align: center; border-right: 1px solid grey;">Sidebar</div>
@@ -32,7 +32,7 @@ Create app/View.html file and write the view template:
 ```
 id="app-view-inner" indicates that this is the inner HTML of an app.View component. The outer HTML is inherited from Li.Box (which is just a div with a few attributes).
 
-Modify the &lt;body&gt; of index.html.template file:
+Modify the &lt;body&gt; of index.html file:
 ```html
 <body class="vbox">
   <app-view class="flex hbox"></app-view>
@@ -42,10 +42,10 @@ Modify the &lt;body&gt; of index.html.template file:
 Finally we need to add app/View.js to the boot script:
 ```js
 ...
-require([
+define([
     ...
     //Your app files
-    'app/View'
+    'app/View.js'
 ], function (app, $, Li) {
     ...
 });
