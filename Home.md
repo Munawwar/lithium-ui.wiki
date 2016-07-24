@@ -1,6 +1,6 @@
 Tutorial
 ------
-1. [Classes and other commonly used APIs](common-api)
+1. [Classes and other commonly used APIs](Classes-and-other-commonly-used-API)
 2. [Hello world](Tutorial-1-Hello-World)
 3. [Writing components](Tutorial-2-Write-a-Component)
 4. [Data-Binding](Tutorial-3-Data-Binding)
