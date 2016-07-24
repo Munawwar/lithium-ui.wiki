@@ -51,7 +51,7 @@ Think of how advantageous this feature would be when say creating a base class f
 Then you could add the JS for managing window positioning etc, without having to rewrite the wrapper for each derived classes or each instance. Of course alternatively one could have done this with DOM, but this is more expressive and simpler.
 
 #### NodeJS testing.
-LUI component architecture is designed in a way that makes it possible to render components into `DocumentFragment`s. As long as a component developer doesn't use browser render-engine-only APIs like CSSOM (element.clientHeight, element.offsetTop, getComputedStyle() etc), component can be rendered into a DOM structure using jsdom, jquery-node and [systemjs-emulator](https://github.com/Munawwar/lithium-ui/blob/master/test/setup.js). This can help in writing unit tests to test markup of components, without having to use full rendering engines like PhantomJS.
+LUI component architecture is designed in a way that makes it possible to render components into `DocumentFragment`s. As long as one doesn't use a browser render-engine-only API like CSSOM (element.clientHeight, element.offsetTop, getComputedStyle() etc) on node.js, the component can be rendered into a DOM structure using jsdom, jquery-node and [systemjs-emulator](https://github.com/Munawwar/lithium-ui/blob/master/test/setup.js). This can help in writing unit tests to test components, without having to use full rendering engines like PhantomJS.
 
 EDIT: Things have changed since I wrote this. It is possible now to write node unit tests with KO without PhantomJS.
 
