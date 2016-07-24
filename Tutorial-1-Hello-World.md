@@ -4,36 +4,37 @@ Here you will learn how to begin writing an App with Lithium UI. It will also co
 
 LUI depends on jQuery.
 
-LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and RequireJS, [require-css](https://github.com/guybedford/require-css) and [requirejs-tpl](https://github.com/One-com/requirejs-tpl) for dependency management.
+LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and SystemJS, [plugin-css](https://github.com/systemjs/plugin-css) and [systemjs-plugin-ko-tpl](https://github.com/Munawwar/systemjs-plugin-ko-tpl/) for dependency management.
 
-For layout I use CSS3 flexbox helper classes here from [flex-helper](https://github.com/Munawwar/flex-helper);
+For layout I use CSS3 flexbox helper classes from [core/layout/](https://github.com/Munawwar/lithium-ui/tree/master/core/layout);
 
 ### Let's begin!
 
-Create an index.html.template file. Create a boot.js file and add it as data-main attribute of require.js script tag:
+Create an index.html file and add system.js. Then create a boot.js file and import it using `System.import()` in an inline script tag:
 ```js
 //boot.js
-requirejs.config({
-    baseUrl: '',
+System.config({
+    baseURL: '',
     paths: {
-        jquery: 'lib/jquery',
-        'css': 'lib/require-css/css',
-        'tpl': 'lib/requirejs-tpl/lib/tpl'
+        jquery: 'lib/jquery.js',
+        'css': 'lib/plugin-css.js',
+        'tpl': 'lib/systemjs-plugin-ko-tpl.js'
     }
 });
 
-require([
+define([
     //Your app files
-    'app',
+    'app.js',
     
     //Core libraries
     'jquery',
 
     //Lui files used by this example.
-    'lib/lui/core/Box',
-    'lib/lui/ui/Button',
-    'css!lib/lui/core/layout/flex.css', //CSS3 Flexbox helper. Useful for layout
-], function(app, $, Li){
+    'lib/lui/core/Box.js',
+    'lib/lui/ui/Button.js',
+    'lib/lui/core/layout/flex.css!css', //CSS3 Flexbox helper. Useful for layout
+    'lib/lui/core/layout/flex.js' //Fixes Chrome bugs
+], function(app, $, Li) {
     //Here will be the application boot logic.
 });
 ```
@@ -46,7 +47,7 @@ define(function () {
 });
 ```
 
-Then write the body of the index.html.template file.
+Then write the body of the index.html file.
 ```html
 <body class="vbox">
     <div class="flex hbox">
@@ -62,9 +63,9 @@ Then write the body of the index.html.template file.
 
 Note that `<li-button>` is a Lithium UI Component. It will be constructed and instantiated by the template engine.
 
-Finally add the following to the callback function of require() in boot.js:
+Finally add the following to the callback function of define() in boot.js:
 ```js
-require([
+define([
 ...
 ], function(app, $, Li) {
     $(document).ready(function () {
@@ -82,18 +83,12 @@ Explanation of what we did there in the application boot code:
 1. Moved the template into a DocumentFragment and created an instance of Li.Template.
 2. Rendered the template to document (passed an empty data object).
 
-Now, it's time to build the index.html file and to view it on a browser:
-```
-node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
-```
-
-Tada! Here is how it looks:
+Now, it's time to view it on a browser. Here is how it looks:
 
 ![preview](images/tutorial-1-preview.png)
 
 Finally you can make the production build with:
 ```
-node_modules/assetgraph-builder/bin/buildDevelopment --root . index.html.template
 node_modules/assetgraph-builder/bin/buildProduction --root . --outroot production-build/ index.html
 ```
 
