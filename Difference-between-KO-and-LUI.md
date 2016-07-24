@@ -9,7 +9,7 @@ One example of "simplifying things for devs" is removing the need to explicitly 
 
 Another example is the ability to reference a child component that was created by the templating engine from within the instance of it's parent component (using a special "ref" attribute).
 ```html
-<lui-button ref="myBtn"></lui-button>
+<li-button ref="myBtn"></li-button>
 ```
 Now the parent component instance can access the button instance as `this.myBtn` within it. The parent can use the API of the child component now if needed.
 
@@ -21,7 +21,7 @@ With KO, template binding takes an id to a script tag that would contain the tem
 
 This gives ability to write an "abstract template" (or "abstract component"), which can be reused by one or more derived components. All they have to do is to "fill in the blanks" (i.e parts of the base component's template must be defined or overridden by a derived component). For example, have a look at the template for Li.Component:
 ```html
-<script type="text/html" id="lui-component-outer">
+<script type="text/html" id="li-component-outer">
     <div>
         <!-- ko template: innerTpl --><!-- /ko -->
     </div>
