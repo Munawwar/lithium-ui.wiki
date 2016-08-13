@@ -9,6 +9,7 @@ These are the stuff I learnt maintaining a huge JS app (like 900+ JS files) at w
 So why didn't I use KnockoutJS/EmberJS?
 -------------------------------
 Several reasons:
+
 1. Not so impressive component architecture. (EmberJS has certainly improved since then though).
 2. Two-way binding is a headache to debug.
 3. Could not integrate KO with a better component architecture I wrote.
