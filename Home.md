@@ -4,6 +4,7 @@ Tutorial
 2. [Hello world](Tutorial-1-Hello-World)
 3. [Writing components](Tutorial-2-Write-a-Component)
 4. [Data-Binding](Tutorial-3-Data-Binding)
+5. [Component Lifecycle](Component-Lifecycle)
 
 Misc Topics
 -----------
