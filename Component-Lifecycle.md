@@ -17,7 +17,7 @@ var MyComponent = Li.extend('my.component', Li.Component, {
        this.super(arguments);
        // Add event listeners here. The component has been rendered in-memory at this point. So
        // you can even do a this.el.querySelector().
-       // Also remember the use full Li.on() method :)
+       // Also remember the useful Li.on() method :)
    },
 
    //This method is called before attaching DOM element to document.
