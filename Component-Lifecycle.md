@@ -2,26 +2,40 @@ Here a rough skeleton of all the overridable methods of a component:
 ```js
 var MyComponent = Li.extend('my.component', Li.Component, {
    afterExtend: function (prototype) {
-      //In here you can load template using Li.findTemplate() and add it to the prototype.
-      Li.MyComponent.superclass.prototype.afterExtend.call(null, prototype); //Call base class afterExtend as well.
+      /* In here you can load template using Li.findTemplate() and add it to the prototype.
+       * E.g. Li.Component automatically loads template from script elements with id=<component-name>-outer
+       * and id=<component>-inner adds/overrides them into the prototype of the component class.
+       * Check components/Modal.js for another example. */
+      this.super(arguments); //Call base class's afterExtend as well.
    },
    
    makeConfigFromView: function (el, config) {
-       //One can convert attributes from component element (like <my-component
-       //data-special="blah"></my-component> into a config that will be passed to the constructor
-       //Also one can verify child elements. E.g. a Li.TabStrip component verifies whether
-       //all children are button elements, else throws an error.
+       /* One can do some special handling of attributes from component element (like <my-component
+        * somespecialattribute="blah"></my-component>) into a config that will be passed to the constructor.
+        * E.g. Li.Component handles class
+        * Also one can verify child elements. E.g. a Li.TabStrip component verifies whether
+        * all children are button elements, else throws an error.
+        * Of course, it is extremely rare that one needs to touch this method. */
+       return this.super(arguments);
    },
 
    constructor: function (config) {
-       this.super(arguments);
-       // Add event listeners here. The component has been rendered in-memory at this point. So
-       // you can even do a this.el.querySelector().
-       // Also remember the useful Li.on() method :)
+       this.super(arguments); // this calls set() method and also renders the component in-memory.
+       
+       // Add event listeners here. The component has been rendered in-memory at this point.
+       // So you can even do a this.el.querySelector(). Also remember the useful this.on() and
+       // Li.on() methods :)
+   },
+
+   // It is generally recommended to handle configs in this method than in the constructor.
+   // Since constructor will only be called once, and many a times, we need to set states
+   // even after construction.
+   set: function (config) {
+       return this.super(arguments);
    },
 
    //This method is called before attaching DOM element to document.
-   render: function () {
+   render: function (target, childIndex) {
        //Do something before attaching.
        this.super(arguments);
        //Do something after attaching.
