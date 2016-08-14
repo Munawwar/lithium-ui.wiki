@@ -58,5 +58,5 @@ EDIT: Things have changed since I wrote this. It is possible now to write node u
 #### Event handling
 LUI allows multiple components to add events listeners on root (or any) element of another component. This is useful in some cases for form field components and composite components. One would add event listeners as an anonymous function from JS with `this.on({..})` or `component.on(..)`.
 
-#### Component after-render event
+#### Component after-render
 I previously mentioned about KO's lack of afterRender event for component. With LUI, one can control what happens before the render and/or after render, by simply [overriding](https://en.wikipedia.org/wiki/Method_overriding) the `render` method of Li.Component.
