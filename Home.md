@@ -8,7 +8,7 @@ Tutorial
 
 Misc Topics
 -----------
-[How Lithium UI works internally and why is it written the way it is](How-Lithium-UI-works-internally-and-why-is-it-written-the-way-it-is.).
+[How does Lithium UI work internally and why is it written the way it is](How-does-Lithium-UI-work-internally-and-why-is-it-written-the-way-it-is.).
 
 [Differences between KnockoutJS and Lithium UI](Difference-between-KO-and-LUI)
 
