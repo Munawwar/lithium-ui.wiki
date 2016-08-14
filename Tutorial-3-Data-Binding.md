@@ -52,8 +52,4 @@ For plain objects, one needs to make each property of the object an Observable. 
 
 Li.isObservable(o) can be used check whether an object is a LUI observable or not.
 
-Tutorials are done.
-
-### Where to go from here?
-
-Check some pre-written components at [tree/master/components](https://github.com/Munawwar/lithium-ui/tree/master/components).
+Next we move on to understanding a [Component's lifecycle](Component-Lifecycle).
