@@ -37,7 +37,7 @@ var MyComponent = Li.extend('my.component', Li.Component, {
    },
 
    //This method is called before attaching component's DOM elements to document.
-   render: function (target, childIndex) {
+   attach: function (target, childIndex) {
        //Do something before attaching.
        this.super(arguments); //add component to document
        //Do something after attaching.
