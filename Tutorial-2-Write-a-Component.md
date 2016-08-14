@@ -83,7 +83,12 @@ We added a "ref" attribute to the button, so that we can use the reference to re
 ```
 There are 2 types of events one can listen to:
 
-1. DOM events: One can reference a property of the component that points to a Li.Component or DOM element. Example of this was shown earlier when we used "myBtn".
+1. DOM events: One can reference a property of the component that points to a Li.Component or DOM element. Example of this was shown earlier when we used "myBtn". One can also attach a listener to the root element of the component itself (by not defined a sub-property):
+```js
+this.on({
+    click: function (e) { /*...*/ }
+});
+```
         
 2. Publisher-Subscriber events: This is done with `$eventname: <function>` pairs. The `$` prefix denotes that the component want's to subscribe/listen to a publisher's event. Eg:
    ```js
