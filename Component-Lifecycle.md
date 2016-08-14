@@ -1,4 +1,4 @@
-Here a rough skeleton of all the overridable methods of a component:
+Here is a rough skeleton of all the overridable methods of a component:
 ```js
 var MyComponent = Li.extend('my.component', Li.Component, {
    afterExtend: function (prototype) {
