@@ -12,6 +12,8 @@ Misc Topics
 
 [Differences between KnockoutJS and Lithium UI](Difference-between-KO-and-LUI)
 
+[LUI vs React](LUI-vs-React)
+
 [Performance compared](Performance-comparison) with KO and ReactJS.
 
 [Future plan](future)
