@@ -12,9 +12,9 @@ Several reasons:
 
 1. Not so impressive component architecture. (EmberJS has certainly improved since then though).
 2. Two-way binding is a headache to debug. Also it is mostly redundant (since the state is accessible through the DOM input field/whatever).
-3. Could not integrate KO with a better component architecture I wrote.
+3. Could not integrate KO with the better component architecture of LUI.
 
-So how does LUI manage updated to templates?
+So how does LUI manage updates to templates?
 -------------------------------
 There were several ways to implement change detection. Have a look at [this article](http://teropa.info/blog/2015/03/02/change-and-its-detection-in-javascript-frameworks.html) on how several known frameworks manage change detection.
 
