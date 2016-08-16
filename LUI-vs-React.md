@@ -1,0 +1,15 @@
+Advantages of React
+-------------------
+- No need to make special data/state management proxies like Li.Observable().
+
+Advantages of React?
+--------------------
+- Much more flexibility on rendering a component compared to LUI since one can define it anyway he/she wants it with JS. However it can take a toll on readability (and thus maintenance) of the code, so is it an advantage?
+
+Disadvantages of React
+----------------------
+- Can't use most vanilla JS/jQuery libraries without porting it to React.
+- Focus and text cursor handling is more involving (if not unreliable) - https://github.com/facebook/react/issues/1791
+- Writing a "global" tooltip plugin that looks at data-tooltip attribute of DOM elements is harder (or inefficient), since React can replace the element anytime.
+- React's async rendering can visibly slow down a running animation (if it is using requestAnimationFrame())
+- Unintentional complexity: One may need to use shouldComponentUpdate(), immutable data etc to improve performance.
