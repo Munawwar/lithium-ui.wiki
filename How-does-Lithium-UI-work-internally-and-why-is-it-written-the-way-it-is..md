@@ -11,15 +11,15 @@ So why didn't I use KnockoutJS/EmberJS?
 Several reasons:
 
 1. Not so impressive component architecture. (EmberJS has certainly improved since then though).
-2. Two-way binding is a headache to debug.
+2. Two-way binding is a headache to debug. Also it is mostly redundant (since the state is accessible through the DOM input field/whatever).
 3. Could not integrate KO with a better component architecture I wrote.
 
 So how does LUI manage updated to templates?
 -------------------------------
 There were several ways to implement change detection. Have a look at [this article](http://teropa.info/blog/2015/03/02/change-and-its-detection-in-javascript-frameworks.html) on how several known frameworks manage change detection.
 
-I believe a DOM/virtual DOM diff-patch is the heaviest of the approaches from among them. DOM/vDOM diff-patch libraries are only performant when used along with asynchronous rendering. In other words, libraries like React batch changes together (hey that's why comparing them with a library like KnockoutJS isn't fully fair BTW...unless you use KO plugins that batch changes too). However that, combined with a virtual DOM implementation, brings more of a learning curve for a newbie, compared to manipulating the DOM synchronously.
-Since I was/am concerned of performance, and wanted the change reflected immediately/synchronously (since it is more predictable), I wanted to choose the approach that gives both convenience and performance to developers.
+I believe a DOM/virtual DOM diff-patch is the heaviest of the approaches from among them. DOM/vDOM diff-patch libraries are only performant when used along with asynchronous rendering. And that, combined with a virtual DOM implementation, brings more of a learning curve for a newbie, compared to manipulating the DOM synchronously. (There are [other "gotcha"s](LUI-vs-React) as well)
+Since I was/am concerned of performance, and wanted the change reflected immediately/synchronously (since it is more predictable and compatible with vast number of JS/jQuery/DOM libraries), I wanted to choose the approach that gives both convenience and performance to developers.
 
 The most performant way to manage change detection is to provide the developer with a proxy for changing a state/data. This means, one should update a state through the proxy rather than directly changing the state, and thus, the library can detect and intercept any change done to the state. This is by using Li.Observable(). Plus, a strict templating syntax is a must, as well, to know what data changed which element. This way, since the library knows exactly 1. the changed data, 2. the binding and 3. the element to change; the update to the view can be done very fast. This is a concept inspired from KnockoutJS (Ember.js also?).
 
