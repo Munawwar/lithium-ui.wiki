@@ -4,7 +4,7 @@ Advantages of React
 
 Advantages of React?
 --------------------
-- Much more flexibility on rendering a component compared to LUI since one can define it anyway he/she wants it with JS. However it can take a toll on readability (and thus maintenance) of the code, so is it an advantage?
+- Much more flexibility on rendering a component compared to LUI since one can define it anyway as he/she wants it with JS. However it can take a toll on readability (and thus maintenance) of the code, so is it an advantage?
 - Huge community (but not big as the JS community as a whole. See what I mean at the first point of "disadvantages" section below)
 
 Disadvantages of React
