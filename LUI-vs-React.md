@@ -11,6 +11,6 @@ Disadvantages of React
 ----------------------
 - Can't use most vanilla JS/jQuery libraries without porting it to React. Porting libraries that heavily use DOM APIs to React is harder than many other frameworks since the code must respect React's component lifecycle (and most likely they don't, before porting). 
 - Focus and text cursor handling is more involving (if not unreliable) - https://github.com/facebook/react/issues/1791
-- Writing a "global" tooltip plugin that looks at data-tooltip attribute of DOM elements is harder (or inefficient), since React can replace the element anytime. Yes, this is one specific example, but there could be more.
+- Writing a "global" tooltip plugin that looks at data-tooltip attribute of DOM elements is harder (or inefficient), since React can replace the element anytime. [Yes, this is one specific example, but there could be more.]
 - React's async rendering can visibly slow down a running animation (if it is using requestAnimationFrame())
 - Unintentional complexity: One may need to use shouldComponentUpdate(), immutable data etc to improve performance.
