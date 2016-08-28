@@ -11,7 +11,7 @@ Disadvantages of React
 ----------------------
 - Can't use most vanilla JS/jQuery libraries without porting it to React. Porting libraries that heavily use DOM APIs to React is harder than many other frameworks since the code must respect React's component lifecycle (else any DOM mutation done between renders will be undone and replaced in the next render update).
 - Focus, text cursor and DOM selection handling is more involving (if not unreliable) - https://github.com/facebook/react/issues/1791
-- Managing state is harder than it needs to be. With LUI, from within a component, one can reference a child component and can call it's methods to change it's state. (References are created using ref attribute on component custom element). However React, even though allows refs by string, discourages it's use. Hence React users have to deal with advanced patterns such as redux/flux even for simpler applications (Poor souls.).
+- Triggering a state change between components is harder than it needs to be. With LUI, from within a component, one can reference a child component and can call it's methods to change it's state. (References are created using ref attribute on component custom element). However React, even though allows refs by string, discourages it's use. Hence React users have to deal with advanced patterns such as redux/flux even for simpler applications (Poor souls.).
 - React's async rendering can visibly slow down a running animation (if it is using requestAnimationFrame())
 - Unintentional complexity: One may need to use shouldComponentUpdate(), immutable data etc to improve performance.
 - Incompatible with standards like Web Components.
