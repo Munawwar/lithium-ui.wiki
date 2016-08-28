@@ -15,4 +15,3 @@ Disadvantages of React
 - React's async rendering can visibly slow down a running animation (if it is using requestAnimationFrame())
 - Unintentional complexity: One may need to use shouldComponentUpdate(), immutable data etc to improve performance.
 - Incompatible with standards like Web Components.
-- Another unintentional burden: React's diff-patch algorithm can throw away a component from the DOM by accident and may create a new component instance to take it's place (the chances of this happening on dynamic list views are higher). This is problematic, since the component and it's state is lost. So React encourages users to have a unique `key` for each child component. Frameworks that don't do DOM diffs, don't need this.
