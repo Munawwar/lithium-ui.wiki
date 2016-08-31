@@ -1,6 +1,6 @@
 Advantages of React
 -------------------
-- No need to make special data/state management proxies like Li.Observable().
+- No need to make special data/state management proxies like Li.Observable(). However one should use React's setState() method every time a state needs to be changed.
 
 Advantages of React?
 --------------------
