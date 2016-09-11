@@ -21,8 +21,8 @@ var MyComponent = Li.extend('my.component', Li.Component, {
    },
 
    constructor: function (config) {
-       this.super(arguments); // this calls base class constructor, which in turn calls
-       //this.set() method and also renders this component in-memory.
+       this.super(arguments); // this calls base class constructor (which in turn calls
+       //this.set() method) and also renders this component in-memory.
        
        // Add event listeners here. The component has been rendered in-memory at this point.
        // So you can even do a this.el.querySelector(). Also remember the useful this.on() and
