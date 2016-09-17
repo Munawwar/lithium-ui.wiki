@@ -6,6 +6,15 @@ These are the stuff I learnt maintaining a huge JS app (like 900+ JS files) at w
 
 - Why Templates? We specifically used ExtJS 3 for the app I mentioned. However newbies take much more time getting used to Ext's view (which is all defined through plain JS objects). Esp when it comes to CSS styling, one *must* be able to visualize (in their head) how the rendered/generated markup and style will look like, by looking at the view defined in JS (else one will spend lots of time trying to figure out using dev tools). So when designing LUI I realized it is way easier for a beginner to understand HTML (or something close to HTML) rather than something entirely new. Also sticking to HTML helps in translation (using data-i18n attributes as used by [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/)).
 
+Principles behind LUI
+---------------------
+LUI data binding, change detection (and LUI in general) is a trade-off between several seemingly conflicting goals:
+
+1. Maximize convenience.
+2. Maximize performance.
+3. Do #1 and #2, but also ensure that users knows about performance side-effects.
+4. Ensure changes done to the view are predictable.
+
 So why didn't I use KnockoutJS/EmberJS?
 -------------------------------
 Several reasons:
