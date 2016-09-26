@@ -1,6 +1,7 @@
 Advantages of React
 -------------------
 - No need to make special data/state management proxies like Li.Observable(). However one should use React's setState() method every time a state needs to be changed.
+- Supports server-side rendering. LUI *can* run on nodejs with jsdom, but it is intended only for running tests (and not for serving requests, since jsdom can be heavy).
 
 Advantages of React?
 --------------------
