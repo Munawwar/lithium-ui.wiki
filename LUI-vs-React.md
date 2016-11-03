@@ -21,7 +21,7 @@ Advantages of React?
 Disadvantages of React
 ----------------------
 - Can't use most vanilla JS/jQuery libraries without porting it to React. Porting libraries that heavily use DOM APIs to React is harder than many other frameworks since the code must respect React's component lifecycle (else any DOM mutation done between renders will be undone and replaced in the next render update).<br>
-On the other hand, LUI has lesser lifecycle methods, so porting is easier. Also with LUI, if one has vanilla JS/jQuery code that is difficult to port, then one can leave it as is.
+On the other hand, LUI updates synchronously & has lesser lifecycle methods; so porting is easier. Also with LUI, if one has vanilla JS/jQuery code that is difficult to port, then one can leave it as is.
 
 
 - Focus, text cursor and DOM selection handling is more involving (if not unreliable) - https://github.com/facebook/react/issues/1791.<br>
