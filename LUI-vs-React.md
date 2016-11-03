@@ -31,7 +31,7 @@ OTOH, LUI updates synchronously; so one can avoid such situations.
 - Attaching event listeners on child components requires passing handlers (functions) through `props`, which then should be attached by the child. This is grunt work that could have been made easier had React provided API for event attachment. LUI provides API to easily attach events listener on root element of child components.
 
 
-- Triggering a state change on a child component is harder than it needs to be. With LUI, one can call a child component's method, which in turn will change it's internal state. React encourages to use `props`, listen to componentDidUpdate() and then change the internal state. This is unnecessary IMO. React also supports calling methods on child components but calls it an ["uncommon way of communication"](https://facebook.github.io/react/tips/expose-component-functions.html). IMO calling a child's method is perfectly valid for parent-to-child communication. It is simpler and thus should be encouraged.
+- Triggering a state change on a child component is harder than it needs to be. With LUI, one can call a child component's method, which in turn will change it's internal state. React encourages to use `props`, listen to componentWillReceiveProps() and then change the internal state. This is unnecessary IMO. React also supports calling methods on child components but calls it an ["uncommon way of communication"](https://facebook.github.io/react/tips/expose-component-functions.html). IMO calling a child's method is perfectly valid for parent-to-child communication. It is simpler and thus should be encouraged.
 
 
 - React's async rendering can visibly slow down a running animation (if it is using requestAnimationFrame())
