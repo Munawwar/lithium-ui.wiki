@@ -9,18 +9,18 @@ Similarities
 - Both libraries, assumes one-way data flow.
 - Modularity: Both see everything in the view as components.
 
-Advantages of React
+Advantages of React | Disadvantages of LUI
 -------------------
 - No need to make special data/state management proxies like Li.Observable(). However one should use React's setState() method every time a state needs to be changed.
 - Supports server-side rendering. LUI runs on node.js with jsdom, but it is intended only for running tests (and not for serving web requests, since jsdom can be heavy).
 
-Advantages of React?
+Debatable advantage/disadvantage
 --------------------
 - Much more flexibility on rendering a component compared to LUI since one can define it anyway as he/she wants it with JS. However readability is not as good as templates.
 
-Disadvantages of React
+Disadvantages of React | Advantages of LUI
 ----------------------
-- Can't use most vanilla JS/jQuery libraries without porting it to React. Porting libraries that heavily use DOM APIs to React is harder than many other frameworks since the code must respect React's component lifecycle (else any DOM mutation done between renders will be undone and replaced in the next render update).<br>
+- Porting libraries that heavily use DOM APIs to React is harder than many other frameworks since the code must respect React's component lifecycle (else any DOM mutation done between renders will be undone and replaced in the next render update).<br>
 On the other hand, LUI updates synchronously & has lesser lifecycle methods; so porting is easier. Also with LUI, if one has vanilla JS/jQuery code that is difficult to port, then one can leave it as is.
 
 
@@ -28,10 +28,11 @@ On the other hand, LUI updates synchronously & has lesser lifecycle methods; so 
 OTOH, LUI updates synchronously; so one can avoid such situations.
 
 
-- Attaching event listeners on child components requires passing handlers (functions) through `props`, which then should be attached by the child. This is grunt work that could have been made easier had React provided API for event attachment. LUI provides API to easily attach events listener on root element of child components.
+- Attaching event listeners on child components requires passing handlers (functions) through `props`, which then should be attached by the child. LUI provides API to easily attach events listener on root element of child components.
 
+- LUI adds component type as a CSS class to root element of components to make styling easier out-of-the-box.
 
-- Triggering a state change on a child component is harder than it needs to be. With LUI, one can call a child component's method, which in turn will change it's internal state. React encourages to use `props`, listen to componentWillReceiveProps() and then change the internal state. This is unnecessary IMO. React also supports calling methods on child components but calls it an ["uncommon way of communication"](https://facebook.github.io/react/tips/expose-component-functions.html). IMO calling a child's method is perfectly valid for parent-to-child communication. It is simpler and thus should be encouraged.
+- Triggering a state change on a child component is harder than it needs to be. With LUI, one can call a child component's method, which in turn will change it's internal state. React encourages to use `props`, listen to componentWillReceiveProps() and then change the internal state. IMO calling a child's method is perfectly valid for parent-to-child communication. It is simpler.
 
 
 - React's async rendering can visibly slow down a running animation (if it is using requestAnimationFrame())
