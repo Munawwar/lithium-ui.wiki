@@ -13,10 +13,12 @@ Advantages of React | Disadvantages of LUI
 -------------------
 - No need to make special data/state management proxies like Li.Observable(). However one should use React's setState() method every time a state needs to be changed.
 - Supports server-side rendering. LUI runs on node.js with jsdom, but it is intended only for running tests (and not for serving web requests, since jsdom can be heavy).
+- Animation needs to be done manually. LUI's view updates are synchronous. However frameworks like React/Vue.js, has extensions to make animation syntax much easier.
 
 Debatable advantage/disadvantage
 --------------------
 - Much more flexibility on rendering a component compared to LUI since one can define it anyway as he/she wants it with JS. However readability is not as good as templates.
+- ES6 is optional with LUI. Which is good or bad depending on who you ask.
 
 Disadvantages of React | Advantages of LUI
 ----------------------
