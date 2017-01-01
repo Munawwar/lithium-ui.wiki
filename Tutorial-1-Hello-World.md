@@ -6,13 +6,13 @@ LUI depends on jQuery.
 
 LUI uses [assetgraph-builder](https://github.com/assetgraph/assetgraph-builder/) as the build tool and SystemJS, [plugin-css](https://github.com/systemjs/plugin-css) and [systemjs-plugin-ko-tpl](https://github.com/Munawwar/systemjs-plugin-ko-tpl/) for dependency management.
 
-For layout I use CSS3 flexbox helper classes from [core/layout/](https://github.com/Munawwar/lithium-ui/tree/master/core/layout).
+For layout I use CSS3 flexbox helper classes from [core/layout/](https://github.com/Munawwar/lithium-ui/tree/master/core/layout) (which was copied over from [flex-helper](https://github.com/Munawwar/flex-helper)).
 
 ### Let's begin!
 
-Create an index.html file and add system.js. Then create a boot.js file and import it using `System.import()` in an inline script tag:
-```js
-//boot.js
+Create an index.html file and add system.js. Then configure SystemJS. Then create a boot.js file and import it using `System.import()` (in an separate inline script tag):
+```html
+<script type="text/javascript">
 System.config({
     baseURL: '',
     paths: {
@@ -21,7 +21,14 @@ System.config({
         'tpl': 'lib/systemjs-plugin-ko-tpl.js'
     }
 });
+</script>
+<script type="text/javascript">
+System.import('./boot.js');
+</script>
+```
 
+```js
+//boot.js
 define([
     //Your app files
     'app.js',
@@ -38,6 +45,7 @@ define([
     //Here will be the application boot logic.
 });
 ```
+
 Let's now create a basic 'app' object:
 ```js
 //app.js
