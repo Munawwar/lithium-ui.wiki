@@ -39,8 +39,7 @@ define([
     //Lui files used by this example.
     'lib/lui/core/Box.js',
     'lib/lui/ui/Button.js',
-    'lib/lui/core/layout/flex.css!css', //CSS3 Flexbox helper. Useful for layout
-    'lib/lui/core/layout/flex.js' //Fixes Chrome bugs
+    'lib/lui/core/layout/flex.css!css' //CSS3 Flexbox helper. Useful for layout
 ], function(app, $, Li) {
     //Here will be the application boot logic.
 });
