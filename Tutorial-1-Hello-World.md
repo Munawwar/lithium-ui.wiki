@@ -14,7 +14,7 @@ Create an index.html file and add system.js. Then configure SystemJS. Then creat
 ```html
 <script type="text/javascript">
 System.config({
-    baseURL: '',
+    baseUrl: '',
     paths: {
         jquery: 'lib/jquery.js',
         'css': 'lib/plugin-css.js',
