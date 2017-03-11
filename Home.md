@@ -6,6 +6,9 @@ Tutorial
 4. [Data-Binding](Tutorial-3-Data-Binding)
 5. [Component Lifecycle](Component-Lifecycle)
 
+Built-in component API:
+[Select Component](Select-component)
+
 Misc Topics
 -----------
 [How does Lithium UI work internally and why is it written the way it is](How-does-Lithium-UI-work-internally-and-why-is-it-written-the-way-it-is.).
