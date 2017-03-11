@@ -26,6 +26,8 @@ containerless text,if,ifnot,foreach and with bindings. Also supports all the bin
 
 Read [Htmlizer documentation](https://github.com/Munawwar/htmlizer/tree/v1) or [KnockoutJS documentation](http://knockoutjs.com/documentation/introduction.html) for more details on the above mentioned bindings.
 
+##### Notes
+##### Note 1
 template binding is little different with LUI. It is used as follows:
 ```html
 <!-- ko template: somePropertyInComponent --><!-- ko -->
@@ -34,8 +36,8 @@ KO's template binding constructs the template using 'id' attribute on script tag
 But LUI's template engine doesn't constructs the template, rather it needs an instance of Li.Template as a property in the ViewModel (component).
 This way of stitching templates helps in inheriting parts of a component's view as well.
 
-
-**Note: Component custom elements does not allow data-bind attribute at the moment.** Components can be initialized through config parameter. Example: `<li-box config="something: 'yes'"></li-box>`. The config is passed to component's constructor.
+##### Note 2
+**Component custom elements does not allow data-bind attribute at the moment.** Components can be initialized through config parameter. Example: `<li-box config="something: 'yes'"></li-box>`. The config is passed to component's constructor.
 
 ### Observables
 
