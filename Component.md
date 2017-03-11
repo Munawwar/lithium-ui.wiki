@@ -23,7 +23,7 @@ API
 Access element from component instance:
 this.myComp.el
 
-Access component from element:
+Access component from element (use for debugging only):
 element.liComponent
 
 Attach event listeners to root element and/or child components/elements:
