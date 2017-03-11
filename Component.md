@@ -22,13 +22,19 @@ API
 ```js
 Access element from component instance:
 this.myComp.el
+```
 
+```js
 Access component from element (use for debugging only):
 element.liComponent
+```
 
+```js
 Trigger a custom event (Custom events are not using DOM custom events):
 this.trigger('acustomevent', {a: 1});
+```
 
+```js
 Attach event listeners to root element and/or child components/elements:
 this.divElement = this.el.querySelector('div');
 this.childComponent = new Li.Box({});
