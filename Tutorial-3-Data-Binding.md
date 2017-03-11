@@ -34,6 +34,9 @@ KO's template binding constructs the template using 'id' attribute on script tag
 But LUI's template engine doesn't constructs the template, rather it needs an instance of Li.Template as a property in the ViewModel (component).
 This way of stitching templates helps in inheriting parts of a component's view as well.
 
+
+**Note: Component custom elements does not allow data-bind attribute at the moment.** Components can be initialized through config parameter. Example: `<li-box config="something: 'yes'"></li-box>`. The config is passed to component's constructor.
+
 ### Observables
 
 LUI helps in keeping view updated as your data changes using Observables. Modify the same line to:
