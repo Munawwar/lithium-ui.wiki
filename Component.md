@@ -1,0 +1,42 @@
+Usage
+```html
+<li-component
+  ref="myComp"
+  class="hbox"
+  data-attr1="1"
+  config="addAttribute: { data-attr2: '2' }">
+Test
+</li-component>
+```
+
+Output
+```
+<div id="cmp-1" data-type="Li.Component"
+data-attr1="1" data-attr2="2" class="li-component hbox">
+Test
+</div>
+```
+
+API
+----
+```js
+Access element from component instance:
+this.myComp.el
+
+Access component from element:
+element.liComponent
+
+Attach event listeners to root element and/or child components/elements:
+this.divElement = this.el.querySelector('div');
+this.childComponent = new Li.Box({});
+
+this.on({
+  click: function () { /* This click event is attached to root element of component, this.el*/ }
+  divElement: {
+    click: function () { /* This click event is attached to div element, this.divElement*/ }
+  },
+  childComponent: {
+    click: function () { /* This click event is attached to root element of this.ChildComponent*/ }
+  }
+});
+```
