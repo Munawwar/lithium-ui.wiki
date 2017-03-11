@@ -8,8 +8,8 @@ Tutorial
 
 Built-in component API
 --------------
-[Base Component](Component)
-[Select Component](Select-component)
+* [Base Component](Component)
+* [Select Component](Select-component)
 
 Misc Topics
 -----------
