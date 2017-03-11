@@ -19,23 +19,23 @@ Test
 
 API
 ----
-```js
 Access element from component instance:
+```js
 this.myComp.el
 ```
 
-```js
 Access component from element (use for debugging only):
+```js
 element.liComponent
 ```
 
-```js
 Trigger a custom event (Custom events are not using DOM custom events):
+```js
 this.trigger('acustomevent', {a: 1});
 ```
 
-```js
 Attach event listeners to root element and/or child components/elements:
+```js
 this.divElement = this.el.querySelector('div');
 this.childComponent = new Li.Box({});
 
