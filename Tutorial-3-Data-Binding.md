@@ -38,8 +38,8 @@ This way of stitching templates helps in inheriting parts of a component's view 
 
 LUI helps in keeping view updated as your data changes using Observables. Modify the same line to:
 ```js
-    this.groceryList = Li.ObservableArray(['Apple', 'Orange']);
-    /* alternatively use Li.Observable(['Apple', 'Orange']).
+    this.groceryList = Li.Observable(['Apple', 'Orange']);
+    /* alternatively use Li.ObservableArray(['Apple', 'Orange']).
        Type detection is done and ObservableArray is returned. */
 ```
 
