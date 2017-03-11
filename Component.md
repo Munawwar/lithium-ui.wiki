@@ -26,6 +26,9 @@ this.myComp.el
 Access component from element (use for debugging only):
 element.liComponent
 
+Trigger a custom event (Custom events are not using DOM custom events):
+this.trigger('acustomevent', {a: 1});
+
 Attach event listeners to root element and/or child components/elements:
 this.divElement = this.el.querySelector('div');
 this.childComponent = new Li.Box({});
@@ -36,7 +39,15 @@ this.on({
     click: function () { /* This click event is attached to div element, this.divElement*/ }
   },
   childComponent: {
-    click: function () { /* This click event is attached to root element of this.ChildComponent*/ }
+    click: function () { /* This click event is attached to root element of this.ChildComponent*/ },
+
+    $acustomevent: function (event, payload) {
+      // This listens to custom events of this.childComponent
+      // event.publisher === this
+      // event.eventType === 'acustomevent'
+      // 'payload' is the optional payload which was passed as second parameter
+      // during a trigger() call.
+    }
   }
 });
 ```
