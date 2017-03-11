@@ -6,7 +6,8 @@ Tutorial
 4. [Data-Binding](Tutorial-3-Data-Binding)
 5. [Component Lifecycle](Component-Lifecycle)
 
-Built-in component API:
+Built-in component API
+--------------
 [Select Component](Select-component)
 
 Misc Topics
