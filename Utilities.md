@@ -16,10 +16,6 @@ lithium.pubsub.js - Publisher-Subscriber.
 
 lithium.browser.js - Browser detection.
 
-## API
-
-[Complete API documentation](http://munawwar.github.com/Lithium/doc/).
-
 ### Data types
 
 Li.isDefined(val) - Returns true if val isn't undefined.
@@ -78,7 +74,7 @@ It adds event handler to element, with bounded function (internally uses jQuery.
         }
     });</code></pre>
 
-Note: There is a second variant of Li.extend() used for creating components. Read about that at https://github.com/Munawwar/lithium-ui/wiki/Tutorial-2-Write-a-Component
+Note: There is a second variant of Li.extend() used for creating components which uses 3 arguments. Read about that at https://github.com/Munawwar/lithium-ui/wiki/Tutorial-2-Write-a-Component
 
 * Li.forEach(obj [, callback, context]) - forEach on any object. For arrays, Array.forEach is called internally.
 
