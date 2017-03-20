@@ -6,6 +6,10 @@ Tutorial
 4. [Data-Binding](Tutorial-3-Data-Binding)
 5. [Component Lifecycle](Component-Lifecycle)
 
+Utility functions
+----------------
+[https://github.com/Munawwar/lithium-ui/wiki/Utilities]
+
 Built-in component API
 --------------
 * [Base Component](Component)
