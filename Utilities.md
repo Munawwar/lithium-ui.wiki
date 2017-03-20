@@ -1,6 +1,6 @@
 # Lithium base
 
-Lithium base adds the following utilities to be used along with jQuery:
+Lithium base (directory core/base/*.js) adds the following utilities to be used along with jQuery:
 
 1. Data type assertion: isDefined, isElement etc.
 2. Classes and inheritance.
