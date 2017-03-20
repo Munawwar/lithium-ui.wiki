@@ -8,7 +8,7 @@ Tutorial
 
 Utility functions
 ----------------
-[https://github.com/Munawwar/lithium-ui/wiki/Utilities]
+[Utilities](https://github.com/Munawwar/lithium-ui/wiki/Utilities)
 
 Built-in component API
 --------------
