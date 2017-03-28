@@ -27,7 +27,7 @@ then you can access the select component from App.js simply by doing `this.gende
 
 Also note that the reference is created on the immediate parent. If you use a component tag inside another component tag, but you want to access it from root, then you will have to add a "../" prefix (like going to parent directory).
 
-Example:
+In the following example:
 ```
 <li-card ref="card">
    <li-select ref="genderSelect">
