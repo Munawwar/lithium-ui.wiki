@@ -5,5 +5,7 @@ The first string parameter sent to Li.extend() is used to form a name for the ta
 
 # config attribute
 
-Using a custom tag is similar to creating a component instance using it's constructor. Also one can pass an object to the constructor through the `config` attribute. Example: `<web-app config="param1: '1', param2: {subprop: 3}"></web-app>`
+Using a custom tag is similar to creating a component instance using it's constructor. Also one can pass an object to the constructor through the `config` attribute.
+
+Example: `<web-app config="param1: '1', param2: {subprop: 3}"></web-app>`
 is equivalent to calling `new webApp({param1: '1', param2: {subprop: 3}});`, with the exception that the former is attached to a parent (because it is defined inside another component's template) and the latter isn't attached to a parent yet.
