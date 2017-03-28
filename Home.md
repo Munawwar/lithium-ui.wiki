@@ -12,6 +12,7 @@ Utility functions
 
 Built-in component API
 --------------
+* [Custom Component Tags](Custom-Component-Tags)
 * [Base Component](Component)
 * [Select Component](Select-component)
 
