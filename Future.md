@@ -34,7 +34,7 @@ Prerequisites:
 1. Use renderToString() - Htmlizer 2-like strategy. Since it is the fastest in performance.
 2. DOM Transfer - In foreach loops, when replacing a component with a new one
 - transfer view (and DOM nodes) from old component to new one.
-Important: detach observables from view and detach event listeners to DOM elements.
+Important: detach observables from view and detach event listeners from DOM elements.
 3. Auto-detect SSR markup (on client-side) and use them rather than creating new nodes. This is to prevent "flash of content".
 View creates element-by-element anyway. So, check if similar element already exists and sync/create it.
 
