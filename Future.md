@@ -3,14 +3,9 @@
 (done) 1. Li.component('type-of-component', [baseClass=Li.Component], proto);
 This reduces the feeling of inheritance. I want to discourage more than one level of inheritance, even though it is possible.
 
-2. Observable syntax:
-i. Keep same as is now
-OR
-ii. use mix of setters/getters and ES6 proxy (no IE support)
+2. Observable syntax: Use ES6 proxies for dependency tracking (no IE support). Gives ability to detect objects as well.
 
-- detect simple objects and track them? i.e. Object.getPrototypeOf(x) === Object.prototype
-
-(done) 3. Move from AMD to require(). Keep SystemJS dynamic loading (for IE debugging use make task to build with sourcemap).
+(done) 3. Move from AMD to require(). Keep SystemJS dynamic loading.
 
 4. Remove all "!plugin" suffixes from requires and map relevant file extensions by default to the plugins
 (using SystemJS "meta" configuration property)
@@ -39,8 +34,7 @@ Prerequisites:
 1. Use renderToString() - Htmlizer 2-like strategy. Since it is the fastest in performance.
 2. DOM Transfer - In foreach loops, when replacing a component with a new one
 - transfer view (and DOM nodes) from old component to new one.
-Again observable detachment needed to prevent mem leak + DOMNode.liComponent ref needs to be replaced.
-Also event listeners needs to be detached. (How to do that?)
+Important: detach observables from view and detach event listeners to DOM elements.
 3. Auto-detect SSR markup (on client-side) and use them rather than creating new nodes. This is to prevent "flash of content".
 View creates element-by-element anyway. So, check if similar element already exists and sync/create it.
 
