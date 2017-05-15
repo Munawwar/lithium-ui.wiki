@@ -10,7 +10,7 @@ For layout I use CSS3 flexbox helper classes from [core/layout/](https://github.
 
 ### Let's begin!
 
-Create an index.html file and add system.js. Then configure SystemJS. Then create a boot.js file and import it using `System.import()` (in an separate inline script tag):
+Create an index.html file and add [system.js](https://github.com/systemjs/systemjs/tree/master/dist). Then configure SystemJS. Then create a boot.js file and import it using `System.import()` (in an separate inline script tag):
 ```html
 <script type="text/javascript">
 System.config({
