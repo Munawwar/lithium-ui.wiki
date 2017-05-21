@@ -19,7 +19,7 @@ System.config({
     },
     meta: {
         '*.css': 'lib/plugin-css.js',
-        '*.tpl': 'lib/systemjs-plugin-ko-tpl.js'
+        '*.ko': 'lib/systemjs-plugin-ko-tpl.js'
     }
 });
 </script>
