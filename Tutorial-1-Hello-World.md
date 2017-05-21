@@ -15,9 +15,11 @@ Create an index.html file and add [system.js](https://github.com/systemjs/system
 <script type="text/javascript">
 System.config({
     paths: {
-        jquery: 'lib/jquery.js',
-        'css': 'lib/plugin-css.js',
-        'tpl': 'lib/systemjs-plugin-ko-tpl.js'
+        jquery: 'lib/jquery.js'
+    },
+    meta: {
+        '*.css': 'lib/plugin-css.js',
+        '*.tpl': 'lib/systemjs-plugin-ko-tpl.js'
     }
 });
 </script>
@@ -27,30 +29,28 @@ System.import('./boot.js');
 ```
 
 ```js
-//boot.js
-define([
-    //Your app files
-    'app.js',
+// boot.js
+// Your app files
+var app = require('app.js');
     
-    //Core libraries
-    'jquery',
+// LUI dependency
+var $ = require('jquery');
 
-    //Lui files used by this example.
-    'lib/lui/core/Box.js',
-    'lib/lui/ui/Button.js',
-    'lib/lui/core/layout/flex.css!css' //CSS3 Flexbox helper. Useful for layout
-], function(app, $, Li) {
-    //Here will be the application boot logic.
-});
+// LUI files used by this example.
+var Li = require('lib/lui/core/Box.js');
+require('lib/lui/ui/Button.js');
+
+// CSS3 Flexbox helper. Useful for layout
+require('lib/lui/core/layout/flex.css');
+
+// Here begins the application boot logic.
 ```
 
 Let's now create a basic 'app' object:
 ```js
-//app.js
-define(function () {
-    var app = {}; //a real app would have much more here..but this is just an example.
-    return app;
-});
+// app.js
+var app = {}; //a real app would have much more here..but this is just an example.
+module.exports = app;
 ```
 
 Then write the body of the index.html file.
@@ -69,18 +69,17 @@ Then write the body of the index.html file.
 
 Note that `<li-button>` is a Lithium UI Component. It will be constructed and instantiated by the template engine.
 
-Finally add the following to the callback function of define() in boot.js:
+Finally add the following to boot.js:
 ```js
-define([
 ...
-], function(app, $, Li) {
-    $(document).ready(function () {
-        var df = document.createDocumentFragment();
-        df.appendChild(document.body.firstElementChild);
 
-        var template = new Li.Template(df);
-        document.body.appendChild(template.toDocumentFragment({}));
-    });
+// Here begins the application boot logic.
+$(document).ready(function () {
+    var df = document.createDocumentFragment();
+    df.appendChild(document.body.firstElementChild);
+
+    var template = new Li.Template(df);
+    document.body.appendChild(template.toDocumentFragment({}));
 });
 ```
 
