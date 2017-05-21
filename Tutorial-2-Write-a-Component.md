@@ -10,13 +10,15 @@ We'll be creating a component that extends Li.Box and then we'll move the releva
 
 So create app/View.js with the following code:
 ```js
-//app/View.js
-define(['lib/lui/core/Box.js', '../app', './View.ko!tpl'], function (Li, app) {
-    app.View = Li.extend('app.View', Li.Box, {
-        //Here we will later add event handlers
-    });
-    return app;
+// app/View.js
+var Li = require('lib/lui/core/Component.js');
+var app = require('../app');
+require('./View.ko');
+
+app.View = Li.component('app-view', {
+    //Here we will later add event handlers
 });
+module.exports = app;
 ```
 
 Create app/View.ko file and write the view template:
@@ -41,14 +43,11 @@ Modify the &lt;body&gt; of index.html file:
 
 Finally we need to add app/View.js to the boot script:
 ```js
+// boot.js
+// Your app files
+var app = require('app.js');
+require('app/View.js');
 ...
-define([
-    ...
-    //Your app files
-    'app/View.js'
-], function (app, $, Li) {
-    ...
-});
 ```
 
 Now you application looks exactly like how it was in Tutorial 1, except with cleaner code :)
@@ -65,20 +64,20 @@ Let's add an event handler to that button, by modifying app/View.js and it's tem
 ```
 We added a "ref" attribute to the button, so that we can use the reference to register for an event.
 ```js
-//app.View.js
+// app.View.js
 ...
-    app.View = Li.extend('app.View', Li.Box, {
-        constructor: function () {
-            this.super(arguments);
-            this.on({
-                myBtn: {
-                    click: function () {
-                        console.log('Hey! Stop clicking me');
-                    }
+app.View = Li.component('app-view', {
+    constructor: function () {
+        this.super(arguments);
+        this.on({
+            myBtn: {
+                click: function () {
+                    console.log('Hey! Stop clicking me');
                 }
-            });
-        }
-    });
+            }
+        });
+    }
+});
 ...
 ```
 There are 2 types of events one can listen to:
