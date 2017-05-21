@@ -1,6 +1,6 @@
 Here is a rough skeleton of all the overridable methods of a component:
 ```js
-var MyComponent = Li.extend('my.component', Li.Component, {
+var MyComponent = Li.component('my-component', Li.Component, {
    afterExtend: function (prototype) {
       /* In here you can load template using Li.findTemplate() and add it to the prototype.
        * E.g. Li.Component automatically loads template from script elements with id=<component-name>-outer
