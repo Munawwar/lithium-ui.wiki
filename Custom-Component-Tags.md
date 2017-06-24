@@ -1,7 +1,7 @@
 # Custom tags for components
 All component classes created gets it's own custom tag that is valid/recognizable inside LUI templates of another component.
 
-The first string parameter sent to Li.extend() is used to form a name for the tag. E.g. if you do Li.extend('web.App'), the element that can be used within another template is `<web-app></web-app>`.
+The first string parameter sent to Li.component() is used to form a name for the tag. E.g. if you do Li.component('web-app', ...), the element that can be used within another template is `<web-app></web-app>`.
 
 # config attribute
 
