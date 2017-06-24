@@ -7,7 +7,7 @@ This reduces the feeling of inheritance. I want to discourage more than one leve
 
 3. [x] Move from AMD to require(). Keep SystemJS dynamic loading.
 
-4. [ ] Remove all "!plugin" suffixes from requires and map relevant file extensions by default to the plugins
+4. [x] Remove all "!plugin" suffixes from requires and map relevant file extensions by default to the plugins
 (using SystemJS "meta" configuration property)
 
 5. [ ] Use template tag instead of script tags.
@@ -18,7 +18,7 @@ Other ideas
 6. Add 'event' binding like KO, that delegates events to root element.
 Problem: How to add events to root element when inheriting?
 7. Also start using super keyword?
-8. use sass? stylus?
+8. Use sass? stylus?
 9. Simplify component on() and off() handling. How?
 
 ---------------------
