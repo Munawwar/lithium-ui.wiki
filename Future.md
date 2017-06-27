@@ -3,7 +3,7 @@
 1. [x] Li.component('type-of-component', [baseClass=Li.Component], proto);
 This reduces the feeling of inheritance. I want to discourage more than one level of inheritance, even though it is possible.
 
-2. [ ] Observable syntax: Use ES6 proxies for dependency tracking (no IE support). Gives ability to detect objects as well.
+2. [ ] Observable syntax: Use setters,getters & ES6 proxies for dependency tracking (no IE support). Gives ability to detect objects as well.
 
 3. [x] Move from AMD to require(). Keep SystemJS dynamic loading.
 
@@ -31,7 +31,7 @@ Prerequisites:
 4. Remove this.outerTpl.firstElementChild adn $(this.el) from set() method, and instead use the proxies.
 
 --
-1. Use renderToString() - Htmlizer 2-like strategy. Since it is the fastest in performance.
+1. Use renderToString() - Htmlizer 2/mustache-like strategy. Since it is the fastest in performance.
 2. DOM Transfer - In foreach loops, when replacing a component with a new one, transfer view (and DOM nodes) from old component to new one.
 Important: detach observables from view and detach event listeners from DOM elements.
 3. Auto-detect SSR markup (on client-side) and use them rather than creating new nodes. This is to prevent "flash of content".
